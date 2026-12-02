@@ -1,0 +1,25 @@
+# Ignore everything
+*
+
+# Allow repository
+!repository/
+
+# Allow conf
+!repository/conf/
+
+# Allow webapps
+!repository/deployment/
+!repository/deployment/server/
+!repository/deployment/server/webapps/
+
+# Account Recovery
+!repository/deployment/server/webapps/accountrecoveryendpoint/
+!repository/deployment/server/webapps/accountrecoveryendpoint/**
+
+# Authentication
+!repository/deployment/server/webapps/authenticationendpoint/
+!repository/deployment/server/webapps/authenticationendpoint/**
+
+# My Account
+!repository/deployment/server/webapps/myaccount/
+!repository/deployment/server/webapps/myaccount/**
