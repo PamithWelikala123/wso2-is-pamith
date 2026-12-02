@@ -25,7 +25,6 @@
         "appTitle": "My Account | WSO2 Identity Server",
         "appName": "My Account",
         "appLogoPath": "/assets/images/branding/logo.svg",
-        "isBasicAuthHandlerEnabled": true,
         "authenticatorApp": {
                 "enabled": true
         },
@@ -46,14 +45,14 @@
                 ],
                 "enabled": true,
                 "scopes": {
+                    "update": [
+                    ],
                     "create": [
+                    ],
+                    "delete": [
                     ],
                     "read": [
                             "internal_humantask_view"
-                    ],
-                    "update": [
-                    ],
-                    "delete": [
                     ]
                 }
             },

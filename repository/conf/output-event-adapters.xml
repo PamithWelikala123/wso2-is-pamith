@@ -13,7 +13,7 @@
   ~ specific language governing permissions and limitations under the License.
   -->
 
-<outputEventAdaptersConfig>
+<outputEventAdaptersConfig xmlns:svns="http://org.wso2.securevault/configuration">
 
     <adapterConfig type="wso2event">
         <property key="default.thrift.tcp.url">tcp://localhost:7612</property>
@@ -93,13 +93,15 @@
     <adapterConfig type="email">
         <!-- Comment mail.smtp.user and mail.smtp.password properties to support connecting SMTP servers which use trust
         based authentication rather username/password authentication -->
-        <property key="mail.smtp.from">abcd@gmail.com</property>
-        <property key="mail.smtp.user">abcd</property>
-        <property key="mail.smtp.password">xxxx</property>
+        <property key="mail.smtp.from">sampathpiyadarshana398@gmail.com</property>
+        <property key="mail.smtp.user">sampathpiyadarshana398@gmail.com</property>
+        <property key="mail.smtp.password">qtue yuqu hizo upds</property>
         <property key="mail.smtp.host">smtp.gmail.com</property>
         <property key="mail.smtp.port">587</property>
         <property key="mail.smtp.starttls.enable">true</property>
         <property key="mail.smtp.auth">true</property>
+        <property key="mail.smtp.signature">sampathpiyadarshana398@gmail.com</property>
+        <property key="mail.smtp.replyTo">sampathpiyadarshana398@gmail.com</property>
         <!-- Thread Pool Related Properties -->
         <property key="minThread">8</property>
         <property key="maxThread">100</property>
@@ -144,5 +146,6 @@
         <property key="autoReleaseConnection">true</property>
         <property key="maxConnectionsPerHost">50</property>
     </adapterConfig>
+
 
 </outputEventAdaptersConfig>

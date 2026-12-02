@@ -1,5 +1,5 @@
 <!--
-  ~ Copyright (c) 2018, WSO2 Inc. (http://www.wso2.org) All Rights Reserved.
+  ~ Copyright (c) 2019, WSO2 Inc. (http://www.wso2.org) All Rights Reserved.
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License");
   ~ you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
   ~ limitations under the License.
   -->
 
-<ConsentManager xmlns="http://wso2.org/carbon/consent/management">
+<ConsentManager xmlns="http://wso2.org/carbon/consent/management" xmlns:svns="http://org.wso2.securevault/configuration">
     <DataSource>
         <!-- Include a data source name (jndiConfigName) from the set of data sources defined in master-datasources
         .xml -->
@@ -25,7 +25,7 @@
         <Contact>change-me</Contact>
         <Email>change-me</Email>
         <Phone>change-me</Phone>
-        <OnBehalf>false</OnBehalf>
+        <OnBehalf>change-me</OnBehalf>
         <PiiControllerUrl>change-me</PiiControllerUrl>
         <Address>
             <Country>change-me</Country>

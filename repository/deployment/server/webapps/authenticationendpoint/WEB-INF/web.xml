@@ -98,9 +98,6 @@
     <!-- *************** Layout Store URL Configuration ********************** -->
     <!-- *************** End of Layout Store URL Configuration ********************** -->
 
-    <!-- *************** Always Display Resend OTP Option Configuration ********************** -->
-    <!-- *************** End of Always Display Resend OTP Option Configuration ********************** -->
-
     <filter>
         <filter-name>HttpHeaderSecurityFilter</filter-name>
         <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
@@ -170,12 +167,6 @@
         <dispatcher>FORWARD</dispatcher>
         <dispatcher>REQUEST</dispatcher>
     </filter-mapping>
-
-    <!-- *************** Custom Filter Configurations ********************** -->
-    <!-- *************** End of Custom Filter Configurations ********************** -->
-
-    <!-- *************** Custom Listener Configurations ********************** -->
-    <!-- *************** End of Custom Listener Configurations ********************** -->
 
     <listener>
         <listener-class>
@@ -401,7 +392,7 @@
         <servlet-name>select_org.do</servlet-name>
         <jsp-file>/select_org.jsp</jsp-file>
     </servlet>
-
+    
     <servlet-mapping>
         <servlet-name>totp_enroll.do</servlet-name>
         <url-pattern>/totp_enroll.do</url-pattern>

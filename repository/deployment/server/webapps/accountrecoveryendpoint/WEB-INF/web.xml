@@ -197,7 +197,6 @@
         <jsp-file>/lite-user-confirm.jsp</jsp-file>
     </servlet>
 
-
     <servlet-mapping>
         <servlet-name>recoveraccountrouter.do</servlet-name>
         <url-pattern>/recoveraccountrouter.do</url-pattern>
