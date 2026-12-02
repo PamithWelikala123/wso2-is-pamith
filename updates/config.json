@@ -1,0 +1,22 @@
+{
+	"username": "malinda.p@x-venture.io",
+	"update-level": "74",
+	"channel": "full",
+	"environment": "live",
+	"backup-dir": "C:\\Users\\pamit\\.wso2-updates",
+	"product": {
+		"pattern": "wso2is-6.1.0",
+		"name": "wso2is",
+		"version": "6.1.0",
+		"backup": "",
+		"backup-size": 0
+	},
+	"service": {
+		"url": "https://api.updates.wso2.com",
+		"token-url": "https://api.updates.wso2.com/token",
+		"app-key": "Njg4bTVXTzFDSGlLWGFTT216MDJKOUxMRDYwYTpSOGJnZERXb2pLY0dTdVUyQWhDdzN3OWY3OGNh",
+		"access-token": "eyJ4NXQiOiJ4ek1kUHdzZ2RXZHIwSjBPaW1sQjltNnZfcEUiLCJraWQiOiJaamMxWlRWbVlUaGhNakpsTVRZMU5EZ3dObU13WW1GbE1HWTBObVF5TURjME5tWmpOV1ZtWkRCbE5qZzRNemN5TTJObVpUSmtORGs1TjJJNE5UZzVPUV9SUzI1NiIsInR5cCI6ImF0K2p3dCIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJtYWxpbmRhLnBAeC12ZW50dXJlLmlvIiwiYXV0IjoiQVBQTElDQVRJT05fVVNFUiIsImlzcyI6Imh0dHBzOi8vYXBpLmFzZ2FyZGVvLmlvL3Qvd3NvMi9vYXV0aDIvdG9rZW4iLCJjbGllbnRfaWQiOiI2ODhtNVdPMUNIaUtYYVNPbXowMko5TExENjBhIiwiYXVkIjpbIjY4OG01V08xQ0hpS1hhU09tejAySjlMTEQ2MGEiLCJjaG9yZW86ZGVwbG95bWVudDpwcm9kdWN0aW9uIl0sIm5iZiI6MTc5NjIwNTk2MywiYXpwIjoiNjg4bTVXTzFDSGlLWGFTT216MDJKOUxMRDYwYSIsIm9yZ19pZCI6IjExNzM3NDIyLTcwNzgtODUxMC0xMDc0LTgyMDg5MjYzMTE5NCIsImV4cCI6MTc5NjIwOTU2Mywib3JnX25hbWUiOiJ3c28yIiwiaWF0IjoxNzk2MjA1OTYzLCJqdGkiOiJiMzJkN2Q5MC00OTBjLTRkZmEtOWE2YS0zMGNkNTRiMGE2ODIiLCJvcmdfaGFuZGxlIjoid3NvMiJ9.dnk2y1pgMEQG83XxqBo1FDV_eNA3Oq-KZAqs-fxBht9AYlhPk6HdBevw8TEQ3S80yZDXmFPV_LaPDv3JSYtZcPFNwAFhQs8urp_IranW4SrNLvicyLvHAKXEZKPtEbb6uFyNJMJV1P2I6t0owCODNLd98II4gdttL7tt_kgQe3Ar5-5KnL0cAQDw354uOIx-UIxV1PsnLiiqoH4-iE4DbmgU273Be3_NHnEJ0jaBzdfYC6s7sopF7N6IRwKBaVnZI5xjW_6QqBdhPcAI6rnu9d2s2VgxaOtdYHAZD97Zz76YXVn0n3gtc7GRSFC23T9jILIWZPVsF_f0eCNbrnnrwQ",
+		"refresh-token": "6a4190ac-262a-33de-bc2e-b3c038b17804"
+	},
+	"hotfixes": null
+}

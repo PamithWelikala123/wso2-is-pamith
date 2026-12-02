@@ -1,0 +1,1245 @@
+/*========================================================
+=                 Global Imports & Variables             =
+========================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+
+:root {
+    /*-- Root Spacing --*/
+    --root-padding: 20px;
+
+    /*-- Fonts --*/
+    --font-family-main: 'Open Sans', sans-serif;
+    --font-weight-bold: 700;
+    --font-weight-semi-bold: 600;
+    --font-weight-regular: 400;
+    --font-form-header: 20px;
+    --font-size-label: 18px;
+    --font-size-button: 16px;
+    --font-size-regular: 14px;
+
+    /*-- Form Container --*/
+    --form-width: 515px;
+    --form-height: 663px;
+    --form-input-height: 48px;
+
+    /*-- Colors --*/
+    --color-primary: #0165BD;
+    --color-secondary: #CCE0F2;
+    --color-secondary-text: #0D1B66;
+    --color-background: #ffffff;
+    --color-border-light: #E5E7EB;
+    --color-text-dark: #1E1E1E;
+    --color-muted-text: #666;
+    --color-separator: #aaa;
+    --color-hyperlink: #0085CC;
+
+
+    /*-- Buttons --*/
+    --button-radius: 8px;
+    --button-padding: 0 16px;
+
+    /*-- Banner --*/
+    --banner-width: 796px;
+    --banner-height: 848px;
+    --banner-radius: 16px;
+    --banner-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --banner-gradient-start: rgba(0, 23, 81, 0);
+    --banner-gradient-end: rgba(0, 23, 81, 1);
+
+    /*-- Overlay Text --*/
+    --overlay-font-size: 48px;
+    --overlay-line-height: 72px;
+    --overlay-letter-spacing: 0;
+    --overlay-text-color: #ffffff;
+    --overlay-width: 577px;
+    --overlay-height: 144px;
+
+    /*-- Auth text --*/
+    --auth-text-width: 310px;
+
+    /*-- Auth icon --*/
+    --icon-size: 72px;
+    --icon-margin-top: 24px;
+    --icon-margin-bottom: 30px;
+    --icon-opacity: 1;
+    --icon-rotation: 0deg;
+}
+
+/*========================================================
+=                      Body Section                      =
+========================================================*/
+
+body{
+    font-family: var(--font-family-main), sans-serif;
+}
+
+/*========================================================
+=                     Layout Section                     =
+========================================================*/
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: var(--root-padding);
+}
+
+.login-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 0fr);
+    grid-template-rows: 1fr;
+    grid-column-gap: 60px;
+    align-items: center;
+}
+
+/*========================================================
+=                        Popup                           =
+========================================================*/
+
+/* QR Scan Confirm Popup */
+.ui.modal.tiny.qr-scan-confirm.transition.visible.active{
+    background-color: var(--color-background);
+    border-radius: var(--button-radius);
+    padding: 48px !important;
+}
+
+.actions.popup{
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin-bottom: -8px;
+}
+
+/*========================================================
+=                     Form Panels                        =
+========================================================*/
+
+.ui.segment.login,
+.ui.segment.logout,
+.ui.segment.two-factor,
+.ui.segment.enable-totp,
+.ui.segment.concurrent-session{
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--button-radius);
+    text-align: left;
+    padding: 48px;
+}
+
+.ui.segment.login ,
+.ui.segment.logout {
+    width: var(--form-width);
+    margin: 0 20px 0 0;
+}
+
+.ui.segment.concurrent-session{
+    width: 550px;
+    margin: 0 20px 0 0;
+}
+
+.ui.segment.two-factor {
+    width: var(--form-width);
+    margin: 0 100px 0 0;
+}
+
+.ui.segment.enable-totp {
+    width: 689px;
+    margin: 0 36px 0 0;
+}
+
+/*========================================================
+=                     Headings                           =
+========================================================*/
+
+.ui.segment.login > h3 {
+    margin-top: -48px;
+}
+
+.ui.segment.login > h2, h3,
+.ui.segment.logout > h3,
+.ui.segment.concurrent-session > h3,
+.ui.segment.two-factor > h2,
+.ui.segment.enable-totp > h2 {
+    font-size: var(--font-form-header);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-family-main), sans-serif;
+    color: var(--color-text-dark);
+    text-align: center;
+    background: #F7F7F8;
+    padding: 16px;
+    border-radius: 8px 8px 0 0;
+    margin: -48px -48px 48px;
+    box-sizing: border-box;
+}
+
+/*========================================================
+=                     Form Labels                        =
+========================================================*/
+
+.login-label {
+    font-family: var(--font-family-main), sans-serif;
+    font-weight: var(--font-weight-semi-bold) !important;
+    font-size: var(--font-size-label) !important;
+    color: var(--color-text-dark) !important;
+    margin-bottom: 8px !important;
+    display: inline-block;
+}
+
+.login-label::after {
+    content: " *";
+    color: red;
+    font-weight: var(--font-weight-semi-bold);
+}
+
+/*========================================================
+=                   Form Helpers                         =
+========================================================*/
+
+.ui.divider.hidden.custom {
+    margin: 12px !important;
+}
+
+.ui.form .field.custom {
+    margin: 24px 0 !important;
+}
+
+.segment-form.totp-form {
+    margin: 48px 0 0 0;
+}
+
+.two.fields.totp-content {
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+}
+
+.two.fields.totp-content > p,
+.concurrent-session .segment-form > p {
+    color: #000000;
+    font-family: var(--font-family-main), sans-serif;
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-regular);
+    text-align: justify;
+    line-height: 24px;
+    margin: 0 !important;
+}
+
+.concurrent-session .segment-form > p {
+    text-align: justify;
+}
+
+.concurrent-session .segment-form .ui.celled.table > thead > tr > th {
+    font-weight: var(--font-weight-semi-bold);
+    font-size: var(--font-size-button);
+    padding: 8px;
+}
+
+.concurrent-session .segment-form .ui.celled.table > tbody > tr > th {
+    font-size: 14px;
+    padding: 8px;
+}
+
+.enable-totp-help {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 24px;
+    font-family: var(--font-family-main), sans-serif;
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-regular);
+    gap: 8px;
+}
+
+.enable-totp-help > p {
+    margin-bottom: 0;
+}
+
+.enable-totp-help > p > a {
+    color: var(--color-hyperlink);
+}
+
+.logout-screen-text{
+    font-size: var(--font-size-button);
+}
+
+/*========================================================
+=                   Input Fields                         =
+========================================================*/
+
+.login-username-field,
+.login-auth-otp-field,
+.ui.input.addon-wrapper {
+    width: 100%;
+    height: var(--form-input-height);
+    font-family: var(--font-family-main), sans-serif;
+    font-size: 16px !important;
+    font-weight: var(--font-weight-regular);
+    border-radius: var(--button-radius) !important;
+    border: 1px solid var(--color-border-light);
+}
+
+.login-password-field {
+    border-radius: var(--button-radius) !important;
+    border: none !important;
+    outline: none;
+}
+
+/* Focus/hover effect */
+.login-username-field:focus,
+.login-auth-otp-field:focus,
+.login-username-field:hover {
+    border-color: var(--color-secondary) !important;
+    outline: none;
+}
+
+.ui.input.addon-wrapper:focus-within {
+    border-color: var(--color-secondary);
+}
+
+/*========================================================
+=                        Buttons                         =
+========================================================*/
+
+.ui.primary.button.custom-login-primary,
+.ui.secondary.button.custom-login-secondary {
+    width: 100%;
+    height: var(--form-input-height);
+    padding: var(--button-padding);
+    font-family: var(--font-family-main), sans-serif;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-button);
+    border: none;
+    border-radius: var(--button-radius);
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.ui.primary.button.custom-login-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.ui.secondary.button.custom-login-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-text);
+}
+
+.ui.primary.button.custom-login-primary.continue,
+.ui.secondary.button.custom-login-secondary.cancel {
+    width: 130px;
+}
+
+/* Forgot Password */
+.login-forgot-password-button {
+    color: var(--color-hyperlink);
+    font-family: var(--font-family-main), sans-serif;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-regular);
+}
+
+.login-forgot-password-button:hover {
+    color: var(--color-hyperlink);
+    text-decoration: underline;
+}
+
+.ui.primary.button.custom-login-primary.hyperlink {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.ui.secondary.fluid.large.button.custom-login-secondary > i ,
+.ui.secondary.fluid.large.button.custom-login-secondary > a{
+    color: var(--color-secondary-text);
+}
+
+/*========================================================
+=                        Banner                          =
+========================================================*/
+
+.banner {
+    position: relative;
+    width: min(42vw,var(--banner-width)) !important;
+    height: min(42vw,var(--banner-height)) !important;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: var(--banner-radius);
+    box-shadow: var(--banner-shadow);
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+    z-index: 1;
+    object-fit: cover;
+}
+
+/* Gradient Overlay */
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            180deg,
+            var(--banner-gradient-start) 0%,
+            var(--banner-gradient-end) 115%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Overlay Text */
+.overlay-text p {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    text-align: center;
+    font-family: var(--font-family-main), sans-serif;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--overlay-font-size);
+    line-height: var(--overlay-line-height);
+    color: var(--overlay-text-color);
+    letter-spacing: var(--overlay-letter-spacing);
+    width: 100%;
+    height: var(--overlay-height);
+}
+
+/*========================================================
+=                   External Login                       =
+========================================================*/
+
+.separator-text {
+    text-transform: none !important;
+}
+
+/* Fed Singpass */
+.ui.image.singpass-logo{
+    width: 90px;
+    height: 16px;
+    align-items: end;
+    font-weight: 700;
+    line-height: 22px;
+    text-transform: none;
+    margin-top: 1px;
+}
+
+.fed-singpass {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 56px;
+    border-radius: var(--button-radius) !important;
+    border: 1px solid #C8C9CC !important;
+    background-color: #FFFFFF !important;
+}
+
+.singpass-label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    color: #000;
+    width: 100%;
+    display: inherit;
+    justify-content: inherit;
+    gap: 1px;
+}
+
+.fed-singpass:hover {
+    background-color: #F5F5F7 !important;
+}
+
+.fed-corppass {
+    display: flex !important;
+    align-items: center;
+    height: 56px;
+    border-radius: var(--button-radius) !important;
+    border: 1px solid #ccc !important;
+    background-color: transparent !important;
+}
+
+.fed-corppass {
+    margin-bottom: -16px !important;
+}
+
+.fed-corppass > img {
+    width: 100%;
+    object-fit: contain;
+}
+
+.fed-corppass > img {
+    height: 150%;
+}
+
+/*========================================================
+=                 Auth Specific Styles                   =
+========================================================*/
+
+.qr-code {
+    width: 196px;
+    height: 196px;
+}
+
+.two-fac-auth .auth-text,
+.auth-sup {
+    font-family: var(--font-family-main), sans-serif;
+    font-size: 16px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-sup > a {
+    color: var(--color-hyperlink);
+}
+
+.two-fac-auth > svg {
+    display: block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin: var(--icon-margin-top) auto var(--icon-margin-bottom);
+    opacity: var(--icon-opacity);
+    transform: rotate(var(--icon-rotation));
+}
+
+/*========================================================
+=                       reCAPTCHA                        =
+========================================================*/
+
+.g-recaptcha.custom .grecaptcha-badge{
+    z-index: 9999 !important;
+    position: fixed !important;
+}
+
+@media (max-width: 425px) {
+    /*Layout Section  */
+    .form-panel{
+        display: flex;
+        justify-content: center;
+    }
+
+    /*Form Panels*/
+    .ui.segment.login {
+        width: calc(var(--form-width) * 0.6) !important;
+        margin: 0;
+        padding: 24px !important;
+    }
+
+    .ui.segment.logout,
+    .ui.segment.two-factor,
+    .ui.segment.concurrent-session,
+    .ui.segment.enable-totp {
+        width: 100% !important;
+        margin: 0;
+        padding: 24px !important;
+    }
+
+    .ui.segment.logout form .align-right.buttons {
+        display: flex !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 12px 0 !important;
+    }
+
+    /* Headings */
+    .ui.segment.login > h3 {
+        margin-top: -24px !important;
+    }
+
+    /*Heading*/
+    .ui.segment.login > h2, h3,
+    .ui.segment.logout > h3,
+    .ui.segment.concurrent-session > h3,
+    .ui.segment.two-factor > h2,
+    .ui.segment.enable-totp > h2 {
+        font-size: 16px;
+        margin: -24px -24px 24px !important;
+    }
+
+    /*Form label*/
+    .login-label {
+        font-size: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /*Input Fields*/
+    .login-username-field,
+    .login-auth-otp-field,
+    .ui.input.addon-wrapper {
+        height: 40px;
+        font-size: 12px !important;
+    }
+
+    .two.fields.totp-content {
+        justify-content: center;
+        margin: 0;
+    }
+
+    .two.fields.totp-content > p {
+        margin-bottom: 24px !important;
+    }
+
+    .qr-code {
+        margin-left: 40px;
+    }
+
+    /*Buttons*/
+    .ui.primary.button.custom-login-primary,
+    .ui.secondary.button.custom-login-secondary {
+        height: 40px;
+        font-size: 14px !important;
+    }
+
+    .totp-form .align-right.buttons .ui.primary.button.custom-login-primary.continue ,
+    .actions.popup .align-right.buttons .ui.secondary.button.custom-login-secondary.cancel ,
+    .actions.popup .align-right.buttons .ui.primary.button.custom-login-primary.continue {
+        width: 100% !important;
+    }
+
+    .field.forgot-password {
+        font-size: 14px !important;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 4px !important;
+    }
+
+    .two.fields.totp-content > p,
+    .concurrent-session .segment-form > p {
+        text-align: justify;
+        font-size: 14px;
+    }
+
+    .enable-totp-help{
+        font-size: 14px;
+        margin-top: 12px !important;
+    }
+
+
+    .segment-form .ui.visible.visible.visible.visible.message{
+        font-size: 12px;
+    }
+
+    .two-fac-auth .auth-text, .auth-sup {
+        font-size: 14px;
+    }
+
+    .qr-scan-confirm .content > p {
+        text-align: justify;
+    }
+
+    /* External Login */
+    .ui.horizontal.divider.separator-text {
+        font-size: 12px !important;
+    }
+
+    /* Fed Singpass */
+    .fed-singpass,
+    .fed-corppass {
+        height: 42px;
+    }
+
+    /*Banner*/
+    .banner{
+        display: none;
+    }
+}
+
+@media (min-width: 425px) and (max-width: 600px) {
+    .form-panel{
+        display: flex;
+        justify-content: center;
+    }
+
+    .login-panel{
+        display: block;
+    }
+
+    /* Form Panels */
+    .ui.segment.login,
+    .ui.segment.logout,
+    .ui.segment.two-factor,
+    .ui.segment.enable-totp {
+        width: calc(var(--form-width)*0.8);
+        margin: 0;
+    }
+
+    .ui.segment.concurrent-session {
+        width: 100%;
+        margin: 20px;
+    }
+
+    .ui.segment.login,
+    .ui.segment.logout,
+    .ui.segment.two-factor,
+    .ui.segment.concurrent-session,
+    .ui.segment.enable-totp {
+        padding: 40px !important;
+    }
+
+    /* Headings */
+    .ui.segment.login > h3 {
+        margin-top: -40px !important;
+    }
+
+    /*Heading*/
+    .ui.segment.login > h2, h3,
+    .ui.segment.logout > h3,
+    .ui.segment.concurrent-session > h3,
+    .ui.segment.two-factor > h2,
+    .ui.segment.enable-totp > h2 {
+        margin: -40px -40px 40px !important;
+    }
+
+    /*Form label*/
+    .login-label {
+        margin-bottom: 4px !important;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 8px !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 16px 0 !important;
+    }
+
+    .enable-totp-help{
+        width: 408px;
+        margin-left: 4px;
+    }
+
+    .two.fields.totp-content {
+        justify-content: center;
+        margin: 0;
+    }
+
+    .two.fields.totp-content > p {
+        margin-bottom: 24px !important;
+    }
+
+    .qr-code {
+        margin-left: 40px;
+    }
+
+    /*Buttons*/
+    .ui.primary.button.custom-login-primary,
+    .ui.secondary.button.custom-login-secondary {
+        margin-bottom: 8px;
+    }
+
+    .totp-form .align-right.buttons .ui.primary.button.custom-login-primary.continue {
+        width: 100% !important;
+    }
+
+    /*Banner*/
+    .banner{
+        display: none;
+    }
+
+    /* Fed Singpass */
+    .fed-singpass,
+    .fed-corppass {
+        height: 52px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+    /*Layout Section*/
+    .form-panel{
+        display: flex;
+    }
+
+    .login-panel{
+        display: block;
+    }
+
+    /*Form Panels*/
+    .ui.segment.login,
+    .ui.segment.two-factor,
+    .ui.segment.concurrent-session,
+    .ui.segment.enable-totp {
+        width: calc(var(--form-width)*0.9);
+        margin: 0;
+    }
+
+    .ui.divider.hidden.custom {
+        margin: 0 !important;
+    }
+
+    .two.fields.totp-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .two.fields.totp-content > p {
+        margin-bottom: 24px !important;
+    }
+
+    .totp-form .align-right.buttons .ui.primary.button.custom-login-primary.continue {
+        width: 100% !important;
+    }
+
+    .qr-code {
+        margin-right: -40px;
+    }
+
+    /*Banner*/
+    .banner{
+        display: none;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Form Panels */
+    .form-panel {
+        grid-column-gap: 20px;
+        display: flex;
+    }
+
+    /* Form Panels */
+    .ui.segment.login,
+    .ui.segment.logout,
+    .ui.segment.two-factor,
+    .ui.segment.enable-totp {
+        width: calc(var(--form-width) * 0.6);
+        padding: 30px;
+    }
+
+    .ui.segment.two-factor {
+        margin: 0 !important;
+    }
+
+    .ui.segment.concurrent-session{
+        width: 100%;
+        max-width: calc(var(--form-width) * 0.8);
+        padding: 30px;
+    }
+
+    /* Headings */
+    .ui.segment.login > h3 {
+        margin-top: -30px;
+    }
+
+    .ui.segment.login > h2, h3,
+    .ui.segment.logout > h3,
+    .ui.segment.concurrent-session > h3,
+    .ui.segment.two-factor > h2,
+    .ui.segment.enable-totp > h2 {
+        font-size: 16px;
+        margin: -30px -30px 30px;
+    }
+
+    /* Form Labels*/
+    .login-label {
+        font-size: 14px !important;
+    }
+
+    /* Input Fields*/
+    .login-username-field,
+    .login-auth-otp-field,
+    .ui.input.addon-wrapper {
+        height: 40px;
+        font-size: 12px !important;
+    }
+
+    /* Buttons */
+    .ui.primary.button.custom-login-primary,
+    .ui.secondary.button.custom-login-secondary {
+        height: 40px;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .field.forgot-password {
+        font-size: 14px !important;
+    }
+
+    .ui.segment.logout form .align-right.buttons {
+        display: flex !important;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 4px !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 8px 0 !important;
+    }
+
+    .two-fac-auth .auth-text,
+    .auth-sup {
+        font-size: 14px;
+    }
+
+    .two.fields.totp-content > p,
+    .concurrent-session .segment-form > p {
+        text-align: justify;
+        font-size: 14px;
+    }
+
+    .concurrent-session .segment-form .ui.celled.table > thead > tr > th {
+        font-size: 14px;
+    }
+
+    .concurrent-session .segment-form .ui.celled.table > tbody > tr > td {
+        font-size: 12px;
+    }
+
+    .two.fields.totp-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: -36px !important;
+    }
+
+    .totp-form .align-right.buttons .ui.primary.button.custom-login-primary.continue {
+        width: 100% !important;
+    }
+
+    .two.fields.totp-content > p {
+        margin-bottom: 30px !important;
+        margin-top: -40px !important;
+    }
+
+    .qr-code {
+        width: 164px;
+        height: 164px;
+        margin: -40px -40px 0 0;
+    }
+
+    .enable-totp-help{
+        font-size: 14px;
+        margin-top: 12px !important;
+    }
+
+    .enable-totp-help > p {
+        width: 300px !important;
+        margin-right: 30px !important;
+    }
+
+    /* Negative message*/
+    .ui.visible.visible.visible.visible.message {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    /* Banner */
+    .banner {
+        width: calc(var(--banner-width) * 0.5);
+        height: calc(var(--banner-height) * 0.5);
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.5);
+        bottom: -24px;
+        line-height: calc(var(--overlay-line-height) * 0.5);
+    }
+
+    /* External Login */
+    .ui.horizontal.divider.separator-text {
+        font-size: 12px !important;
+    }
+
+    /* Fed Singpass */
+    .fed-singpass,
+    .fed-corppass {
+        height: 42px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    /* Form Panels */
+    .form-panel {
+        grid-column-gap: 20px;
+    }
+
+    .ui.segment.enable-totp {
+        margin-right: 40px !important;
+    }
+
+    .ui.segment.login,
+    .ui.segment.logout,
+    .ui.segment.enable-totp {
+        width: calc(var(--form-width) * 0.6) !important;
+    }
+
+    .ui.segment.login,
+    .ui.segment.logout,
+    .ui.segment.two-factor,
+    .ui.segment.concurrent-session,
+    .ui.segment.enable-totp {
+        padding: 30px !important;
+    }
+
+    /* Headings */
+    .ui.segment.login > h3 {
+        margin-top: -30px !important;
+    }
+
+    .ui.segment.login > h2, h3,
+    .ui.segment.logout > h3,
+    .ui.segment.concurrent-session > h3,
+    .ui.segment.two-factor > h2,
+    .ui.segment.enable-totp > h2 {
+        margin: -30px -30px 30px !important;
+    }
+
+    .two.fields.totp-content {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: -36px !important;
+    }
+
+    .two.fields.totp-content > p {
+        margin-bottom: 30px !important;
+    }
+
+    .qr-code {
+        margin-right: -40px !important;
+    }
+
+    .enable-totp-help {
+        margin-right: 40px !important;
+    }
+
+    .ui.segment.logout form .align-right.buttons {
+        display: flex !important;
+    }
+
+    .totp-form .align-right.buttons .ui.primary.button.custom-login-primary.continue {
+        width: 100% !important;
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.6) !important;
+        bottom: -8px !important;
+        line-height: calc(var(--overlay-line-height) * 0.6) !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+    /* Form Panels */
+    .ui.segment.login,
+    .ui.segment.logout,
+    .ui.segment.two-factor {
+        width: calc(var(--form-width) * 0.7);
+        padding: 32px;
+    }
+
+    .ui.segment.concurrent-session{
+        width: calc(var(--form-width) * 0.8);
+        padding: 32px;
+    }
+
+    .ui.segment.two-factor {
+        margin: 0;
+    }
+
+    .ui.segment.enable-totp {
+        width: 540px;
+        padding: 32px;
+        margin: 0;
+    }
+
+    /* Headings */
+    .ui.segment.login > h3 {
+        margin-top: -32px;
+    }
+
+    .ui.segment.login > h2, h3,
+    .ui.segment.logout > h3,
+    .ui.segment.concurrent-session > h3,
+    .ui.segment.two-factor > h2,
+    .ui.segment.enable-totp > h2 {
+        font-size: 18px;
+        margin: -32px -32px 32px;
+    }
+
+    /* Form Labels*/
+    .login-label {
+        font-weight: 500 !important;
+        font-size: 16px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Input Fields*/
+    .login-username-field,
+    .login-auth-otp-field,
+    .ui.input.addon-wrapper {
+        height: 40px;
+        font-size: 14px !important;
+    }
+
+    /* Buttons */
+    .ui.primary.button.custom-login-primary,
+    .ui.secondary.button.custom-login-secondary {
+        height: 40px;
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .field.forgot-password {
+        font-size: 14px !important;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 4px !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 8px 0 !important;
+    }
+
+    .two-fac-auth .auth-text,
+    .auth-sup {
+        font-size: 14px;
+    }
+
+    .two.fields.totp-content > p,
+    .concurrent-session .segment-form > p {
+        text-align: justify;
+        font-size: 14px;
+    }
+
+    .concurrent-session .segment-form .ui.celled.table > thead > tr > th {
+        font-size: 14px;
+    }
+
+    .concurrent-session .segment-form .ui.celled.table > tbody > tr > td {
+        font-size: 12px;
+    }
+
+    .qr-code {
+        width: 180px;
+        height: 180px;
+        margin-right: -24px;
+    }
+
+    .enable-totp-help{
+        font-size: 14px;
+    }
+
+    /* Negative message*/
+    .ui.visible.visible.visible.visible.message {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    /* Banner */
+    .banner {
+        width: calc(var(--banner-width) * 0.7);
+        height: calc(var(--banner-height) * 0.7);
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.7);
+        bottom: 12px;
+        width: 90%;
+        line-height: calc(var(--overlay-line-height) * 0.7);
+    }
+
+    /* External Login */
+    .ui.horizontal.divider.separator-text {
+        font-size: 12px !important;
+    }
+
+    /* Fed Singpass */
+    .fed-singpass,
+    .fed-corppass {
+        height: 42px;
+    }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+    /* Form Panels */
+    .ui.segment.login,
+    .ui.segment.two-factor {
+        width: calc(var(--form-width) * 0.9);
+        padding: 40px;
+    }
+
+    .ui.segment.concurrent-session{
+        width: 515px;
+        padding: 40px;
+    }
+
+    .ui.segment.two-factor {
+        margin: 0 24px 0 0;
+    }
+
+    .ui.segment.enable-totp {
+        padding: 40px;
+        margin: 0;
+    }
+
+    /* Headings */
+    .ui.segment.login > h3 {
+        margin-top: -40px;
+    }
+
+    .ui.segment.login > h2, h3,
+    .ui.segment.two-factor > h2,
+    .ui.segment.concurrent-session > h3,
+    .ui.segment.enable-totp > h2 {
+        margin: -40px -40px 40px;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 8px !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 16px 0 !important;
+    }
+
+    /*Popups*/
+    .ui.modal.tiny.qr-scan-confirm.transition.visible.active{
+        padding: 40px !important;
+    }
+
+    /* Banner */
+    .banner {
+        width: min(48vw,calc(var(--banner-width) * 0.8));
+        height: min(48vw,calc(var(--banner-height) * 0.8));
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.8);
+        line-height: calc(var(--overlay-line-height) * 0.8);
+    }
+
+    /* Fed Singpass */
+    .fed-singpass,
+    .fed-corppass {
+        height: 48px;
+    }
+}

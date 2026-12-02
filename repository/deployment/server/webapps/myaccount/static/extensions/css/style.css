@@ -1,0 +1,42 @@
+.ui.mini.modal.transition.visible.active.totp .content,
+.ui.mini.modal.transition.visible.active.totp .actions{
+    padding: 24px;
+}
+
+.description {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.page-header-inner h1 span > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+select[data-custom-dropdown-for="purpose"] {
+    height: auto !important;
+    padding: 8px 4px 20px 4px !important;
+}
+
+.alert-wrapper .notifications-wrapper .notification .notification-message .alert-message .description {
+    overflow: visible !important;
+    white-space: normal !important;
+    word-break: break-word;
+    padding-left: 52px !important;
+}
+
+[data-testid="profile-schema-mobile-editing-section"] > p {
+    display: none !important;
+}
+
+/* Title case for action buttons: "Manage Account Activity", "Change Your Password", "Terminate All", "Show More" / "Show Less",
+   and the 2FA "Terminate Current Active Sessions" modal's "Review And Terminate" / "Terminate All" */
+.settings-card .action-button-text,
+.settings-card .top-action-panel .borderless-button,
+.settings-card .ui.mini.labeled.icon.button,
+.ui.modal [data-componentid$="-review-sessions-btn"],
+.ui.modal [data-componentid$="-terminate-all-btn"] {
+    text-transform: capitalize;
+}

@@ -1,0 +1,27 @@
+{{^isPolicyPage}}
+<main>
+    <div class="container">
+        <div class="login-panel">
+            <!-- Left side: Login -->
+            <div class="form-panel">
+                {{{MainSection}}}
+            </div>
+
+            <!-- Right side: Banner -->
+            <div class="banner">
+                <img src="extensions/layouts/custom/assets/port-banner.webp" alt="Port Banner" />
+                <div class="overlay-text">
+                    <p>Sign in to your trusted<br/> maritime digital gateway.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{{/isPolicyPage}}
+
+{{#isPolicyPage}}
+<main>
+    {{{MainSection}}}
+</main>
+{{/isPolicyPage}}
+

@@ -1,0 +1,26 @@
+{{^isPolicyPage}}
+<main>
+    <div class="container">
+        <div class="sign-up-panel">
+            <!-- Left side: Sign-up -->
+            <div class="form-panel">
+                {{{MainSection}}}
+            </div>
+
+            <!-- Right side: Banner -->
+            <div class="banner">
+                <img src="extensions/layouts/custom/assets/port-banner.webp" alt="Port Banner" />
+                <div class="overlay-text">
+                    <p>Join the OCEANS-X<br/> community and connect to<br/> trusted APIs instantly. </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{{/isPolicyPage}}
+
+{{#isPolicyPage}}
+<main>
+    {{{MainSection}}}
+</main>
+{{/isPolicyPage}}

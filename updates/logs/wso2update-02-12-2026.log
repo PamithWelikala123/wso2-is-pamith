@@ -1,0 +1,22 @@
+[02-12-2026 15:35:19] DEBUG - wso2update version: 1.7.2
+[02-12-2026 15:35:19] DEBUG - Executed wso2update on Wed, 02 Dec 2026 15:35:19 +0530
+
+[02-12-2026 15:35:19] DEBUG - Product Directory : C:\Users\pamit\OneDrive\Desktop\X-venture\MPA\WSO2-IS-MAINREPO\wso2is-6.1.0\wso2is-6.1.0
+[02-12-2026 15:35:19] DEBUG - Product Updates Directory : C:\Users\pamit\OneDrive\Desktop\X-venture\MPA\WSO2-IS-MAINREPO\wso2is-6.1.0\wso2is-6.1.0\updates
+[02-12-2026 15:35:19] DEBUG - Updates configurations written to C:\Users\pamit\OneDrive\Desktop\X-venture\MPA\WSO2-IS-MAINREPO\wso2is-6.1.0\wso2is-6.1.0\updates\config.json
+[02-12-2026 15:35:19] DEBUG - Backup directory has been set to default
+[02-12-2026 15:35:19] INFO - Initializing updates with credentials
+[02-12-2026 15:36:01] INFO - Authenticating
+[02-12-2026 15:36:01] DEBUG - Invoking WSO2 Update token API
+[02-12-2026 15:36:03] DEBUG - Token invoked with status code 200.
+[02-12-2026 15:36:03] DEBUG - Updates configurations written to C:\Users\pamit\OneDrive\Desktop\X-venture\MPA\WSO2-IS-MAINREPO\wso2is-6.1.0\wso2is-6.1.0\updates\config.json
+[02-12-2026 15:36:03] INFO - Authenticated user malinda.p@x-venture.io
+[02-12-2026 15:36:03] INFO - Checking for latest update tool version
+[02-12-2026 15:36:03] DEBUG - Update tool download link: https://product-dist.wso2.com/downloads/update-tool/release/update.zip
+[02-12-2026 15:36:03] INFO - A new update is available
+[02-12-2026 15:36:03] INFO - Attempting to download and update the WSO2 Update Tool
+[02-12-2026 15:36:03] DEBUG - Deleting directory C:\Users\pamit\.wso2-updates\updates\client
+[02-12-2026 15:36:03] DEBUG - Deleting directory C:\Users\pamit\OneDrive\Desktop\X-venture\MPA\WSO2-IS-MAINREPO\wso2is-6.1.0\wso2is-6.1.0\.tmp
+[02-12-2026 15:36:09] DEBUG - Unarchiving C:\Users\pamit\.wso2-updates\updates\client\update.zip to C:\Users\pamit\.wso2-updates\updates\client
+[02-12-2026 15:36:10] DEBUG - Unarchiving C:\Users\pamit\.wso2-updates\updates\client\update.zip to C:\Users\pamit\.wso2-updates\updates\client completed successfully
+[02-12-2026 15:36:11] DEBUG - Deleting directory C:\Users\pamit\.wso2-updates\updates\client

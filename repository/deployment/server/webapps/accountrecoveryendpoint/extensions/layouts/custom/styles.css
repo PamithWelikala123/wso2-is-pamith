@@ -1,0 +1,1439 @@
+/*========================================================
+=                 Global Imports & Variables             =
+========================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+
+:root {
+    /*-- Root Spacing --*/
+    --root-padding: 20px;
+
+    /*-- Fonts --*/
+    --font-family-main: 'Open Sans', sans-serif;
+    --font-weight-bold: 700;
+    --font-weight-semi-bold: 600;
+    --font-weight-regular: 400;
+    --font-form-header: 20px;
+    --font-size-label: 18px;
+    --font-size-button: 16px;
+    --font-size-regular: 14px;
+
+    /*-- Form Dimensions --*/
+    --form-width: 448px;
+    --form-height: 388px;
+    /*--form-input-width: 378px;*/
+    --form-input-height: 48px;
+    /*--sign-up-form-input-width-full: 601px;*/
+    /*--sign-up-form-input-width-half: 291px;*/
+
+    /*-- Colors --*/
+    --color-primary: #0165BD;
+    --color-secondary: #CCE0F2;
+    --color-secondary-text: #0D1B66;
+    --color-background: #ffffff;
+    --color-border-light: #E5E7EB;
+    --color-text-dark: #1E1E1E;
+    --color-muted-text: #666;
+    --color-separator: #aaa;
+    --color-singpass: #e63946;
+    --color-corppass: #1d3557;
+
+    /*-- Buttons --*/
+    --button-radius: 8px;
+    --button-padding: 0 16px;
+
+    /*-- Banner --*/
+    --banner-width: 796px;
+    --banner-height: 848px;
+    --banner-radius: 16px;
+    --banner-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --banner-gradient-start: rgba(0, 23, 81, 0);
+    --banner-gradient-end: rgba(0, 23, 81, 1);
+
+    /*-- Overlay Text --*/
+    --overlay-font-size: 48px;
+    --overlay-line-height: 72px;
+    --overlay-letter-spacing: 0;
+    --overlay-text-color: #ffffff;
+    --overlay-width: 577px;
+    --overlay-height: 144px;
+}
+
+/*========================================================
+=                      Body Section                      =
+========================================================*/
+
+body{
+    font-family: var(--font-family-main), sans-serif;
+}
+
+/*========================================================
+=                     Layout Section                     =
+========================================================*/
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: var(--root-padding);
+}
+
+.sign-up-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 0fr);
+    grid-template-rows: 1fr;
+    align-items: center;
+}
+
+/*========================================================
+=                     Form Panels                        =
+========================================================*/
+
+.ui.segment.username-setup-form,
+.ui.segment.sign-up-form,
+.ui.segment.password-recovery-form,
+.ui.segment.username-recovery-form,
+.ui.segment.password-reset-form,
+.ui.tiny.modal.notify.user-registration-completed-popup,
+.ui.tiny.modal.notify.password-reset-popup,
+.ui.tiny.modal.notify.username-recovery-popup{
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--button-radius);
+    text-align: left;
+    padding: 48px;
+}
+
+.ui.segment.username-setup-form,
+.ui.segment.password-recovery-form{
+    width: min(48vw,var(--form-width)) !important;
+    max-width: 100%;
+    margin: 0 136px 0 0;
+}
+
+.ui.segment.password-reset-form{
+    width: min(48vw,var(515px)) !important;
+    max-width: 100%;
+    margin: 0 80px 0 0;
+}
+
+.ui.segment.username-recovery-form{
+    width: min(48vw,689px);
+    margin: 578px 80px 80px 0;
+}
+
+.ui.segment.sign-up-form {
+    width: 689px;
+    margin: 0 96px 48px 0;
+}
+
+/*========================================================
+=                        Popup                           =
+========================================================*/
+
+/* User Registration Completed Popup */
+.ui.tiny.modal.notify.user-registration-completed-popup{
+    width: 689px;
+    text-align: center;
+}
+
+.content.popup > svg{
+    margin-top: -24px;
+    margin-bottom: 16px;
+}
+
+.email > span,
+.popup-claim{
+    color: var(--color-primary);
+}
+
+p.email-description {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-registration-completed-button,
+.popup-redirect-button{
+    color: var(--color-primary) !important;
+    background-color: transparent !important;
+    font-family: var(--font-family-main), serif !important;
+    font-weight: var(--font-weight-bold) !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.user-registration-completed-button:hover,
+.popup-redirect-button:hover {
+     color: var(--color-primary);
+     cursor: pointer;
+}
+
+.actions.user-registration-complete,
+.actions.username-recovery-complete,
+.actions.password-reset-complete {
+    text-align: center !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.ui.modal .actions>.button {
+    margin: 0 !important;
+}
+
+/* Password Reset Popup */
+.ui.tiny.modal.notify.password-reset-popup,
+.ui.tiny.modal.notify.username-recovery-popup{
+    text-align: center;
+}
+
+.email-send-popup-icon > svg {
+    margin-top: -24px;
+    margin-bottom: 16px;
+}
+
+/*========================================================
+=                     Headings                           =
+========================================================*/
+
+.ui.segment.password-reset-form > h2,
+.ui.segment.password-recovery-form > h3,
+.ui.segment.username-recovery-form > h2,
+.ui.segment.username-setup-form > h3,
+.ui.segment.sign-up-form > h2, h3,
+.ui.tiny.modal.notify.user-registration-completed-popup > h4,
+.ui.tiny.modal.notify.password-reset-popup > h4,
+.ui.tiny.modal.notify.username-recovery-popup > h4{
+    font-size: var(--font-form-header);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-family-main), sans-serif;
+    color: var(--color-text-dark);
+    text-align: center;
+    background: #F7F7F8;
+    padding: 16px;
+    border-radius: 8px 8px 0 0;
+    margin: -48px -48px 48px;
+    box-sizing: border-box;
+}
+
+/*========================================================
+=                     Form Labels                        =
+========================================================*/
+
+.sign-up-label,
+.password-reset-label{
+    font-family: var(--font-family-main), serif;
+    font-weight: var(--font-weight-semi-bold) !important;
+    font-size: var(--font-size-label) !important;
+    color: var(--color-text-dark) !important;
+    padding-bottom: 8px;
+    display: inline;
+}
+
+.field.sign-up-form-field.half > label,
+.field.sign-up-form-field.full > label{
+    color: var(--color-text-dark) !important;
+}
+
+/*========================================================
+=                   Form Helpers                         =
+========================================================*/
+
+.ui.divider.hidden.custom {
+    margin: 12px !important;
+}
+
+.sign-up-info-text {
+    background-color: #CCE0F2 !important;
+    color:#0D1B66 !important;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: var(--font-family-main), serif;
+}
+
+.sign-up-info-text > a {
+    color: #0073e6;
+    text-decoration: underline !important;
+}
+
+.sign-up-terms-licence > a {
+    color: black !important;
+    text-decoration: underline !important;
+}
+
+.sign-up-terms-licence {
+    display: flex;
+    font-family: var(--font-family-main), serif;
+    font-size: 12px;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-dark);
+    gap: 8px;
+}
+
+.sign-up-terms-licence input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid var(--color-border-light);
+    margin-bottom: 16px;
+}
+
+.sign-up-terms-licence label {
+    font-family: var(--font-family-main), serif;
+    font-size: 12px;
+    font-weight: var(--font-weight-regular);
+    display: inline;
+    cursor: pointer;
+}
+
+.sign-up-terms-licence .terms-link-1 ,
+.sign-up-terms-licence .terms-link-2 {
+    color: black;
+    text-decoration: underline;
+    margin: 0 2px;
+}
+
+.sign-up-terms-licence .terms-link-1 {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.sign-up-terms-licence .required-asterisk {
+    color: black;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+.logout-screen-text{
+    font-size: var(--font-size-label);
+    font-weight: 500;
+}
+
+/*========================================================
+=                  Validation popup                      =
+========================================================*/
+
+/* Validation Popup Styles */
+.validation-popup {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.8);
+    border-radius: 4px;
+    padding: 10px 8px;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+.validation-popup::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 9px solid rgba(0, 0, 0, 0.9);
+    z-index: 999;
+}
+
+.validation-popup::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 15px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
+    z-index: 1000;
+}
+
+.validation-popup.show {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.validation-icon {
+    background: #fd8300;
+    color: white;
+    width: 22px;
+    height: 24px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.validation-message {
+    color: black;
+    font-size: 14px;
+    padding-top: 2px;
+}
+
+/* Make sure the field container has relative positioning */
+.field {
+    position: relative;
+}
+
+.ui.dropdown.error{
+    color: black;
+}
+
+.ui.selection.dropdown.error {
+    background: white;
+    border-color: var(--color-border-light) !important;
+}
+
+.ui.dropdown.error>.menu>.item {
+    color: black !important;
+}
+
+.ui.dropdown.error>.menu>.item:hover {
+    background: rgba(0, 0, 0, .03);
+}
+
+.ui.dropdown.error,
+.ui.dropdown.error>.default.text,
+.ui.dropdown.error>.text {
+    color: rgba(191, 191, 191, .87);
+}
+
+
+
+/*========================================================
+=                   Input Fields                         =
+========================================================*/
+
+.sign-up-username-field {
+    height: var(--form-input-height);
+    font-family: var(--font-family-main), serif;
+    font-size: var(--font-size-button) !important;
+    font-weight: var(--font-weight-regular);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--button-radius) !important;
+}
+
+.sign-up-form-field > input,
+.password-recovery-field > input ,
+.ui.selection.dropdown.sign-up-form-dropdown,
+.ui.selection.dropdown.sign-up-form-dropdown-purpose{
+    height: var(--form-input-height) ;
+    font-family: var(--font-family-main), serif;
+    font-size: var(--font-size-button) !important;
+    font-weight: var(--font-weight-regular);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--button-radius) !important;
+    align-content: center;
+}
+
+.ui.selection.dropdown.sign-up-form-dropdown-purpose .menu {
+    border-top: none !important;
+    border-right: 1px solid var(--color-border-light) !important;
+    border-bottom: 1px solid var(--color-border-light) !important;
+    border-left: 1px solid var(--color-border-light) !important;
+}
+
+.ui.multiple.dropdown.sign-up-form-dropdown-purpose>.label {
+    margin: 6px;
+}
+
+.sign-up-form-field > label {
+    font-family: var(--font-family-main), serif;
+    font-weight: var(--font-weight-regular) !important;
+    font-size: var(--font-size-button) !important;
+    color: #333333;
+    margin-bottom: 8px !important;
+}
+
+.sign-up-form-field > input:focus,
+.password-recovery-field  > input:focus{
+    border-color: var(--color-secondary) !important;
+    outline: none;
+}
+
+.ui.selection.dropdown.sign-up-form-dropdown-purpose{
+    height: auto !important;
+}
+
+.ui.selection.dropdown.sign-up-form-dropdown-purpose:hover{
+    border: 1px solid var(--color-border-light);
+}
+
+/* Focus and Hover Effects */
+.sign-up-username-field:focus {
+    border-color: var(--color-secondary) !important;
+    outline: none;
+}
+
+.ui.active.selection.dropdown.sign-up-form-dropdown,
+.ui.fluid.multiple.search.selection.dropdown.sign-up-form-dropdown-purpose.active.visible  {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.ui.upward.active.selection.dropdown.sign-up-form-dropdown,
+.ui.fluid.multiple.search.selection.dropdown.sign-up-form-dropdown-purpose.upward.active.visible  {
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+
+.ui.selection.active.dropdown.sign-up-form-dropdown:hover,
+.ui.fluid.multiple.search.selection.dropdown.sign-up-form-dropdown-purpose.active.visible:hover,
+.ui.selection.active.dropdown.sign-up-form-dropdown .menu,
+.ui.fluid.multiple.search.selection.dropdown.sign-up-form-dropdown-purpose.active.visible .menu{
+    border-color: var(--color-secondary) !important;
+}
+
+.ui.selection.active.dropdown.sign-up-form-dropdown .menu,
+.ui.fluid.multiple.search.selection.dropdown.sign-up-form-dropdown-purpose.active.visible  .menu{
+    border-radius: 0 0 var(--button-radius) var(--button-radius) !important;
+}
+
+.ui.upward.selection.active.dropdown.sign-up-form-dropdown .menu,
+.ui.fluid.multiple.search.selection.dropdown.sign-up-form-dropdown-purpose.upward.active.visible  .menu{
+    border-radius: var(--button-radius) var(--button-radius) 0 0 !important;
+}
+
+/*========================================================
+=                        Buttons                         =
+========================================================*/
+
+.ui.primary.button.custom-sign-up-primary,
+.ui.secondary.button.custom-sign-up-secondary {
+    width: 100%;
+    height: var(--form-input-height);
+    font-family: var(--font-family-main), serif;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-button);
+    border: none;
+    border-radius: var(--button-radius);
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.ui.primary.button.custom-sign-up-primary.hyperlink {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.ui.primary.button.custom-sign-up-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.ui.secondary.button.custom-sign-up-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-text);
+}
+
+.ui.primary.button.custom-sign-up-primary.register,
+.ui.secondary.button.custom-sign-up-secondary.cancel,
+.ui.primary.button.custom-sign-up-primary.go-back{
+    width: 130px;
+    align-content: center;
+}
+
+/*========================================================
+=             Password Requirement Info Icon             =
+========================================================*/
+
+.control-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Info icon styling */
+.info-icon {
+    display: inline-flex;
+    align-items: center ;
+    margin-left: 5px;
+    position: relative;
+    cursor: pointer;
+    color: #666;
+}
+
+.info-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Tooltip box */
+.tooltip-box {
+    position: absolute;
+    top: 50%;
+    left: 120%; 
+    transform: translateY(-50%);
+    background: #393939;
+    color: #fff;
+    padding: 8px;
+    border-radius: 8px;
+    font-family: var(--font-family-main), serif;
+    font-size: 0.85rem;
+    z-index: 999;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    white-space: normal;
+    display: none ;
+    width: 300px;
+}
+
+/* List styles inside tooltip */
+.tooltip-box ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+}
+
+.tooltip-box li {
+    margin-bottom: 4px;
+}
+
+/* Show tooltip on hover */
+.info-icon:hover .tooltip-box {
+    display: block;
+}
+
+/*========================================================
+=                        Banner                          =
+========================================================*/
+
+.banner {
+    position: relative;
+    width: min(42vw,var(--banner-width)) !important;
+    height: min(42vw,var(--banner-height)) !important;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: var(--banner-radius);
+    box-shadow: var(--banner-shadow);
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+    z-index: 1;
+    object-fit: cover;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--banner-gradient-start) 0%, var(--banner-gradient-end) 115%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Overlay Text */
+.overlay-text p {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    text-align: center;
+    font-family: var(--font-family-main), serif;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--overlay-font-size);
+    line-height: var(--overlay-line-height);
+    color: var(--overlay-text-color);
+    letter-spacing: var(--overlay-letter-spacing);
+    width: 100%;
+}
+
+/*==============================
+=         Separator            =
+==============================*/
+
+.separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--color-separator);
+}
+
+.separator::before {
+    margin-right: 10px;
+}
+
+.separator::after {
+    margin-left: 10px;
+}
+
+.separator span {
+    font-size: 14px;
+    color: var(--color-muted-text);
+    white-space: nowrap;
+}
+
+/*========================================================
+=                        Stepper                         =
+========================================================*/
+
+/* Stepper */
+.c-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    --size: 40px;
+    --spacing:8px;
+    margin-top: 710px;
+    margin-bottom: 36px;
+    width: 650px;
+}
+
+.c-stepper__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    position: relative; /* so ::after positions correctly */
+}
+
+.c-stepper__title {
+    width: var(--size);
+    height: var(--size);
+    line-height: var(--size);
+    border-radius: 50%;
+    background-color: #e0e0e0; /* default gray */
+    margin: 14px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #333;
+    z-index: 1;
+}
+
+.c-stepper__item:before {
+    content: "";
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    margin: 14px auto 0;
+}
+
+.c-stepper__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(54px + var(--size) / 2);
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: #e0e0e0;
+    z-index: 0;
+}
+
+.c-stepper__item:first-child .c-stepper__title {
+    background-color: #CCE0F2;
+    color: #0165BD;
+}
+
+/*========================================================
+=                       reCAPTCHA                        =
+========================================================*/
+
+.g-recaptcha.custom .grecaptcha-badge{
+    z-index: 9999 !important;
+    position: fixed !important;
+}
+
+@media (max-width: 424px) {
+    /*Layout Section*/
+    .form-panel{
+        display: flex;
+        justify-content: center;
+    }
+
+    /*Form Panels*/
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.tiny.modal.notify.user-registration-completed-popup,
+    .ui.tiny.modal.notify.password-reset-popup,
+    .ui.tiny.modal.notify.username-recovery-popup{
+        margin: 0;
+        padding: 24px !important;
+    }
+
+    .ui.segment.password-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form {
+        min-width: calc(var(--form-width) * 0.6) !important;
+    }
+
+    .ui.segment.sign-up-form {
+        width: auto;
+    }
+
+    /*Sign up form container*/
+    .sign-up-form-container {
+        height: 100vh;
+    }
+
+    .ui.tiny.modal.notify.user-registration-completed-popup{
+        width: 90% !important;
+    }
+
+    .ui.tiny.modal.notify.password-reset-popup {
+        width: 70%;
+    }
+
+    .email-send-popup-icon > svg {
+        margin-top: 0;
+    }
+
+    /*Heading*/
+    .ui.segment.password-reset-form > h2,
+    .ui.segment.password-recovery-form > h3,
+    .ui.segment.username-recovery-form > h2,
+    .ui.segment.username-setup-form > h3,
+    .ui.segment.sign-up-form > h2, h3,
+    .ui.tiny.modal.notify.user-registration-completed-popup > h4,
+    .ui.tiny.modal.notify.password-reset-popup > h4,
+    .ui.tiny.modal.notify.username-recovery-popup > h4{
+        font-size: 16px;
+        margin: -24px -24px 24px !important;
+    }
+
+    /*Form Labels*/
+    .sign-up-label,
+    .password-reset-label,
+    .sign-up-form-field > label,
+    .field.sign-up-form-field.half > label,
+    .field.sign-up-form-field.full > label {
+        font-size: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /*Stepper*/
+    .c-stepper {
+        margin-top: 0;
+        width: 100%;
+        padding: 0;
+        --size: 28px;
+    }
+
+    .c-stepper__item:not(:last-child)::after {
+        top: calc(40px + var(--size) / 2);
+    }
+
+    li.c-stepper__item > h5,
+    li.c-stepper__item > p {
+        font-size: 12px !important;
+    }
+
+    /*Form Helpers*/
+
+    /*Input Fields*/
+    .password-recovery-field > input,
+    .sign-up-form-field > input,
+    .sign-up-username-field,
+    .ui.selection.dropdown.sign-up-form-dropdown,
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        height: 40px;
+        font-size: 12px !important;
+    }
+
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        padding: 6px !important;
+    }
+
+    /*Buttons*/
+    .ui.secondary.button.custom-sign-up-secondary,
+    .ui.primary.button.custom-sign-up-primary{
+        height: 40px;
+        font-size: 14px !important;
+    }
+
+    .sign-up-form .align-right.buttons {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sign-up-form .align-right.buttons .button {
+        width: 100% !important;
+    }
+
+    /*Banner*/
+    .banner{
+        display: none;
+    }
+}
+
+@media (min-width: 425px) and (max-width: 600px) {
+    /*Form Panels*/
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.tiny.modal.notify.user-registration-completed-popup,
+    .ui.tiny.modal.notify.password-reset-popup,
+    .ui.tiny.modal.notify.username-recovery-popup{
+        margin: 0;
+        padding: 40px;
+    }
+
+    .ui.segment.password-recovery-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-reset-form,
+    .ui.segment.username-setup-form {
+        width: min(75vw, calc(var(--form-width) * 0.8)) !important;
+    }
+
+    .ui.tiny.modal.notify.user-registration-completed-popup{
+        width: 90% !important;
+    }
+
+    .ui.tiny.modal.notify.password-reset-popup {
+        width: 70%;
+    }
+
+    .sign-up-form-container {
+        height: 100vh;
+    }
+
+    /*Heading*/
+    .ui.segment.password-reset-form > h2,
+    .ui.segment.password-recovery-form > h3,
+    .ui.segment.username-recovery-form > h2,
+    .ui.segment.username-setup-form > h3,
+    .ui.segment.sign-up-form > h2, h3,
+    .ui.tiny.modal.notify.user-registration-completed-popup > h4,
+    .ui.tiny.modal.notify.password-reset-popup > h4,
+    .ui.tiny.modal.notify.username-recovery-popup > h4{
+        margin: -40px -40px 40px;
+    }
+
+    /*Form Labels*/
+    .sign-up-label,
+    .password-reset-label{
+        margin-bottom: 4px !important;
+    }
+
+    .c-stepper {
+        margin-top: 0;
+        width: 100%;
+        padding: 0;
+    }
+
+    li.c-stepper__item > h5,
+    li.c-stepper__item > p {
+        font-size: 13px !important;
+    }
+
+    /*Form Helpers*/
+
+    /*Input Fields*/
+    .sign-up-form-dropdown-purpose .default.text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /*Buttons*/
+    .ui.primary.button.custom-sign-up-primary{
+        margin-bottom: 4px;
+    }
+
+    .sign-up-form .align-right.buttons {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sign-up-form .align-right.buttons .button {
+        width: 100% !important;
+    }
+
+    /*Banner*/
+    .banner{
+        display: none;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+    /*Form Panels*/
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.tiny.modal.notify.user-registration-completed-popup,
+    .ui.tiny.modal.notify.username-recovery-popup{
+        margin: 0 !important;
+    }
+
+    .ui.tiny.modal.notify.user-registration-completed-popup,
+    .ui.tiny.modal.notify.password-reset-popup {
+        width: 70%;
+    }
+
+    .ui.segment.password-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form {
+        width: var(--form-width) !important;
+    }
+
+    .sign-up-form-container {
+        height: 100vh;
+    }
+
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        padding: 6px !important;
+    }
+
+    .c-stepper {
+        margin-top: 0;
+        width: 100%;
+        padding: 0;
+    }
+
+    /*Banner*/
+    .banner{
+        display: none;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Form Panels */
+    .form-panel {
+        display: flex;
+    }
+
+    /*Form Panels*/
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form {
+        margin-right: 60px;
+        padding: 24px !important;
+    }
+
+    .ui.tiny.modal.notify.password-reset-popup,
+    .ui.tiny.modal.notify.username-recovery-popup,
+    .ui.tiny.modal.notify.user-registration-completed-popup {
+        margin: 0 !important;
+        padding: 24px !important;
+    }
+
+    .ui.tiny.modal.notify.user-registration-completed-popup{
+        width: 60% !important;
+    }
+
+    .ui.segment.sign-up-form {
+        width: min(42vw, 550px);
+        margin: 0 48px 48px 0;
+    }
+
+    .ui.segment.password-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.segment.username-setup-form {
+        width: calc(var(--form-width)*0.6) !important;
+    }
+
+    .ui.tiny.modal.notify.password-reset-popup {
+        padding: 30px !important;
+    }
+
+    .sign-up-form-container {
+        height: 100vh;
+    }
+
+    /*Heading*/
+    .ui.segment.password-reset-form > h2,
+    .ui.segment.password-recovery-form > h3,
+    .ui.segment.username-recovery-form > h2,
+    .ui.segment.username-setup-form > h3,
+    .ui.segment.sign-up-form > h2, h3,
+    .ui.tiny.modal.notify.user-registration-completed-popup > h4,
+    .ui.tiny.modal.notify.password-reset-popup > h4,
+    .ui.tiny.modal.notify.username-recovery-popup > h4{
+        font-size: 16px;
+        margin: -24px -24px 24px !important;
+    }
+
+    /*Form Labels*/
+    .sign-up-label,
+    .password-reset-label,
+    .sign-up-form-field > label,
+    .field.sign-up-form-field.half > label,
+    .field.sign-up-form-field.full > label {
+        font-size: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /*Form Helpers*/
+
+    /*Input Fields*/
+    .password-recovery-field > input,
+    .sign-up-form-field > input,
+    .sign-up-username-field,
+    .ui.selection.dropdown.sign-up-form-dropdown,
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        height: 40px;
+        font-size: 12px !important;
+    }
+
+    .ui.segment.sign-up-form .ui.form .fields {
+        display: block;
+    }
+
+    .sign-up-form .ui.form .two.fields>.field {
+        width: 100% !important;
+        margin-bottom: 16px;
+    }
+
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+         padding: 0 !important;
+    }
+
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        padding: 6px !important;
+    }
+
+    .ui.tiny.modal.notify.password-reset-popup {
+        padding: 24px !important;
+    }
+
+    /*Buttons*/
+    .ui.secondary.button.custom-sign-up-secondary,
+    .ui.primary.button.custom-sign-up-primary{
+        height: 40px;
+        font-size: 14px !important;
+        margin-bottom: 8px;
+    }
+
+    .sign-up-form .align-right.buttons {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sign-up-form .align-right.buttons .button {
+        width: 100% !important;
+    }
+
+    /* Banner */
+    .banner {
+        width: calc(var(--banner-width) * 0.5);
+        height: calc(var(--banner-height) * 0.5);
+    }
+
+    /*Stepper*/
+    .c-stepper {
+        margin-top: -4px !important;
+        margin-bottom: 16px;
+        width: min(38vw, 495px) !important;
+        --size: 28px;
+    }
+
+    .c-stepper__item:not(:last-child)::after {
+        top: calc(40px + var(--size) / 2);
+    }
+
+    li.c-stepper__item > h5,
+    li.c-stepper__item > p {
+        font-size: 10px !important;
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.5);
+        line-height: calc(var(--overlay-line-height) * 0.5);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    /*Form Panels*/
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.tiny.modal.notify.username-recovery-popup{
+        margin-right: 40px;
+        padding: 30px !important;
+    }
+
+    .ui.tiny.modal.notify.password-reset-popup,
+    .ui.tiny.modal.notify.user-registration-completed-popup {
+        padding: 30px !important;
+    }
+
+    .ui.tiny.modal.notify.user-registration-completed-popup{
+        width: 60% !important;
+    }
+
+    .ui.segment.sign-up-form .ui.form .fields {
+        display: block;
+    }
+
+    .sign-up-form .ui.form .two.fields>.field {
+        width: 100% !important;
+        margin-bottom: 16px;
+    }
+
+    .sign-up-form-container {
+        height: 100vh;
+    }
+
+    /*Heading*/
+    .ui.segment.password-reset-form > h2,
+    .ui.segment.password-recovery-form > h3,
+    .ui.segment.username-recovery-form > h2,
+    .ui.segment.username-setup-form > h3,
+    .ui.segment.sign-up-form > h2, h3,
+    .ui.tiny.modal.notify.user-registration-completed-popup > h4,
+    .ui.tiny.modal.notify.password-reset-popup > h4,
+    .ui.tiny.modal.notify.username-recovery-popup > h4{
+        margin: -30px -30px 30px !important;
+    }
+
+    /*Stepper*/
+    .c-stepper {
+        margin-top: 0 !important;
+        margin-bottom: 28px;
+        width: min(38vw, 495px) !important;
+        --size: 32px;
+    }
+
+    .c-stepper__item:not(:last-child)::after {
+        top: calc(46px + var(--size) / 2);
+    }
+
+    li.c-stepper__item > h5,
+    li.c-stepper__item > p {
+        font-size: 12px !important;
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.6) !important;
+        line-height: calc(var(--overlay-line-height) * 0.6) !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.tiny.modal.notify.user-registration-completed-popup,
+    .ui.tiny.modal.notify.password-reset-popup,
+    .ui.tiny.modal.notify.username-recovery-popup{
+        padding: 32px;
+    }
+
+    .ui.segment.username-setup-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.password-reset-form {
+        width: calc(var(--form-width) * 0.8) !important;
+        margin: 0 40px 0 0;
+    }
+
+    .ui.segment.username-recovery-form{
+        width: 550px;
+        margin: 578px 80px 80px 0;
+    }
+
+    .ui.segment.sign-up-form {
+        width: min(42vw, 550px);
+        margin: 0 64px 48px 0;
+    }
+
+    .ui.segment.password-reset-form{
+        width: 420px;
+    }
+
+    /* Headings */
+    .ui.segment.password-reset-form > h2,
+    .ui.segment.password-recovery-form > h3,
+    .ui.segment.username-recovery-form > h2,
+    .ui.segment.username-setup-form > h3,
+    .ui.segment.sign-up-form > h2, h3,
+    .ui.tiny.modal.notify.user-registration-completed-popup > h4,
+    .ui.tiny.modal.notify.password-reset-popup > h4,
+    .ui.tiny.modal.notify.username-recovery-popup > h4{
+        font-size: 18px;
+        margin: -32px -32px 32px;
+    }
+
+    .sign-up-label,
+    .password-reset-label,
+    .field.sign-up-form-field.half > label,
+    .field.sign-up-form-field.full > label {
+        font-size: 16px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Fields*/
+    .sign-up-username-field {
+        height: 40px;
+        font-size: 14px !important;
+    }
+
+    .sign-up-form-field > input,
+    .password-recovery-field > input ,
+    .ui.selection.dropdown.sign-up-form-dropdown,
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        height: 40px;
+        font-size: 14px !important;
+    }
+
+    .ui.multiple.dropdown.sign-up-form-dropdown-purpose>.label {
+        margin: 4px;
+    }
+
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        padding: 5px !important;
+    }
+
+    /* Buttons */
+    .ui.primary.button.custom-sign-up-primary,
+    .ui.secondary.button.custom-sign-up-secondary {
+        height: 40px;
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 4px !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 8px 0 !important;
+    }
+
+    /* Stepper */
+    .c-stepper {
+        margin-top: 780px;
+        width: 510px;
+    }
+
+    /* Banner */
+    .banner {
+        width: calc(var(--banner-width) * 0.7);
+        height: calc(var(--banner-height) * 0.7);
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.7);
+        line-height: calc(var(--overlay-line-height) * 0.7);
+    }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+
+    /* Form Panels */
+    .ui.segment.username-setup-form,
+    .ui.segment.sign-up-form,
+    .ui.segment.password-recovery-form,
+    .ui.segment.username-recovery-form,
+    .ui.segment.password-reset-form,
+    .ui.tiny.modal.notify.user-registration-completed-popup,
+    .ui.tiny.modal.notify.password-reset-popup ,
+    .ui.tiny.modal.notify.username-recovery-popup {
+        padding: 40px;
+    }
+
+    .ui.segment.username-setup-form,
+    .ui.segment.password-recovery-form{
+        width: calc(var(--form-width) * 0.9);
+        margin: 0 80px 0 0;
+    }
+
+    .ui.segment.username-recovery-form{
+        width: 620px;
+        margin: 480px 58px 80px 0;
+    }
+
+    .ui.segment.sign-up-form {
+        width: 620px;
+        margin: 0 64px 48px 0;
+    }
+
+    .ui.segment.password-reset-form{
+        width: 464px;
+        margin: 0 80px 0 0;
+    }
+
+    /* Headings */
+    .ui.segment.password-reset-form > h2,
+    .ui.segment.password-recovery-form > h3,
+    .ui.segment.username-recovery-form > h2,
+    .ui.segment.username-setup-form > h3,
+    .ui.segment.sign-up-form > h2, h3,
+    .ui.tiny.modal.notify.user-registration-completed-popup > h4,
+    .ui.tiny.modal.notify.password-reset-popup > h4,
+    .ui.tiny.modal.notify.username-recovery-popup > h4{
+        margin: -40px -40px 40px;
+    }
+
+    /* Form Helpers */
+    .ui.divider.hidden.custom {
+        margin: 8px !important;
+    }
+
+    .ui.form .field.custom {
+        margin: 16px 0 !important;
+    }
+
+    /* Stepper */
+    .c-stepper {
+        margin-top: 800px;
+        margin-bottom: 36px;
+        width: 588px;
+    }
+
+    .ui.selection.dropdown.sign-up-form-dropdown-purpose{
+        padding: 6px !important;
+    }
+
+    /* Banner */
+    .banner {
+        width: min(48vw,calc(var(--banner-width) * 0.8));
+        height: min(48vw,calc(var(--banner-height) * 0.8));
+    }
+
+    .overlay-text p {
+        font-size: calc(var(--overlay-font-size) * 0.8);
+        line-height: calc(var(--overlay-line-height) * 0.8);
+    }
+}
