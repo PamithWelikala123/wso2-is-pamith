@@ -303,6 +303,10 @@
         <!--   Flag to enable or disable tenant theming for the management console    -->
         <EnableTenantThemeManagement>{{tenant_mgt.enable_tenant_theme_mgt}}</EnableTenantThemeManagement>
         {% endif %}
+        {% if tenant_mgt.signing_alg is defined %}
+        <!--  Public key certificate signing algorithm for tenants    -->
+        <SigningAlgorithm>{{tenant_mgt.signing_alg}}</SigningAlgorithm>
+        {% endif %}
     </Tenant>
 
     <!--
@@ -320,12 +324,15 @@
         {% else %}
          <CacheInvalidationImpl>org.wso2.carbon.caching.impl.clustering.ClusterCacheInvalidationRequestSender</CacheInvalidationImpl>
         {% endif %}
+        <CachePropagationEnabled>{{server.cache.propagation_enabled}}</CachePropagationEnabled>
     </Cache>
 
     <!--
     Axis2 related configurations
     -->
     <Axis2Config>
+        <!-- When true, a service-level <module ref="addressing"/> declared in a bundle services.xml is not engaged. -->
+        <DisableAddressing>{% if server.disable_addressing is sameas true %}true{% else %}false{% endif %}</DisableAddressing>
         <!--
              Location of the Axis2 Services & Modules repository
 
@@ -580,11 +587,26 @@
         {% if sts.digest_algorithm is defined %}
         <STSDigestAlgorithm>{{sts.digest_algorithm}}</STSDigestAlgorithm>
         {% endif %}
+
+        <AdminServiceGetRequestFilter>
+            <AllowAllAdminServices>{{admin_service_get_request_filter.allow_all_services}}</AllowAllAdminServices>
+            <AllowedGetURIs>
+                <URI>/services/mex-ut/get</URI>
+                <URI>/services/mex-ut2/get</URI>
+                <URI>/services/RedirectorServletService/validateTenant</URI>
+                {% for uri in admin_service_get_request_filter.allowed_get_uris %}
+                <URI>{{uri}}</URI>
+                {% endfor %}
+            </AllowedGetURIs>
+        </AdminServiceGetRequestFilter>
     </Security>
 <HideMenuItemIds>
 {% for item in server.hide_menu_items %}
 <HideMenuItemId>{{item}}</HideMenuItemId>
 {% endfor %}
+{% if identity.entitlement.policy_point.pap.store_metadata is defined and identity.entitlement.policy_point.pap.store_metadata == 'false' %}
+<HideMenuItemId>policy_search_menu</HideMenuItemId>
+{% endif %}
 </HideMenuItemIds>
 
     <!--
@@ -763,6 +785,9 @@
         <disableRestart>{{server.disable_restart_from_ui | default('false')}}</disableRestart>
      </disableShutdownRestartFromUI>
 
+    <!-- Configure for adding generated user id claim value with user creation db request for non unique id userstores -->
+    <IsUserIdAdditionEnabledForUserCreationRequest>{{non_unique_id_userstore.add_user_id_with_user_creation_request}}</IsUserIdAdditionEnabledForUserCreationRequest>
+
     <!-- Configure disable/enable server shutdown and restart from API -->
 
      <enableShutdownRestartFromAPI>
@@ -773,4 +798,50 @@
     <!-- Configure password validity period for initially set password -->
     <DefaultPasswordValidityPeriod>{{password.default_validity_period}}</DefaultPasswordValidityPeriod>
 
+    <!-- Optimize the user search through UIDs in UniqueJDBCUserStore -->
+    <JDBCUserStore>
+        <enableOptimizedJDBCSearch>{{jdbc_user_store.enable_optimized_jdbc_search}}</enableOptimizedJDBCSearch>
+    </JDBCUserStore>
+
+    <!-- Enable/Disable circuit breaker for userstores to ensure backward compatibility -->
+    <UserStore>
+        <enableCircuitBreakerForUserStores>{{user_store_commons.enable_circuit_breaker_for_user_stores}}</enableCircuitBreakerForUserStores>
+        <maxConnectionRetryCount>{{user_store_commons.max_connection_retry_count}}</maxConnectionRetryCount>
+        <minConnectionRetryDelayInMilliSeconds>{{user_store_commons.min_connection_retry_delay_in_milli_seconds}}</minConnectionRetryDelayInMilliSeconds>
+    </UserStore>
+
+    <!-- Apache HttpClient configurations -->
+    <HttpClient>
+        <Connection>
+            <TimeoutInMilliSeconds>{{http_client.connection.timeout_in_milli_seconds}}</TimeoutInMilliSeconds>
+        </Connection>
+        <Socket>
+            <TimeoutInMilliSeconds>{{http_client.socket.timeout_in_milli_seconds}}</TimeoutInMilliSeconds>
+        </Socket>
+        {% if http_client.pool.enabled is defined %}
+        <ConnectionPool>
+            <Enabled>{{http_client.pool.enabled}}</Enabled>
+            <MaxTotalConnections>{{http_client.pool.max_total_connections}}</MaxTotalConnections>
+            <DefaultMaxConnectionsPerRoute>{{http_client.pool.default_max_connections_per_route}}</DefaultMaxConnectionsPerRoute>
+            <AddKeepAliveStrategy>{{http_client.pool.add_keep_alive_strategy}}</AddKeepAliveStrategy>
+        </ConnectionPool>
+        {% endif %}
+    </HttpClient>
+
+	<DeniedAdminServices>
+    <!-- Do not change the deny_list to change the denied service list. Instead 
+     add the exceptions_to_deny_list to enable any disabled service.-->
+        {% for service in admin_service.deny_list %}
+        {% if !admin_service.exceptions_to_deny_list.contains(service) %}
+        <Service>{{service}}</Service>
+        {% endif %}
+        {% endfor %}
+    </DeniedAdminServices>
+
+    <!-- Reload a deployed webapp's context when a watched resource (WEB-INF/web.xml, WEB-INF/lib,
+         WEB-INF/classes) is modified at runtime. Set false to stop the spurious reload seen on
+         NFS-shared, multi-node deployments. Unrelated to JSP hot deployment. -->
+    <WebappManagement>
+        <WatchedResourceReloadEnabled>{{server.webapp.watched_resource_reload_enabled}}</WatchedResourceReloadEnabled>
+    </WebappManagement>
 </Server>

@@ -248,6 +248,36 @@
                     {% endif %}
                 }
             },
+            {% if console.consumptionTracking is defined %}
+            "consumptionTracking": {
+                "disabledFeatures": [
+                    {% if console.consumptionTracking.disabled_features is defined %}
+                    {% for feature in console.consumptionTracking.disabled_features %}
+                    "{{ feature }}"{{ "," if not loop.last }}
+                    {% endfor %}
+                    {% endif %}
+                ],
+                "enabled": {% if console.consumptionTracking.enabled is defined %} {{ console.consumptionTracking.enabled }},
+                {% else %} true,
+                {% endif %}
+                "featureFlags": [],
+                "scopes": {
+                    "create": [],
+                    "delete": [],
+                    {% if console.consumptionTracking.scopes is defined and console.consumptionTracking.scopes.feature is defined %}
+                    "feature": [
+                        {% for scope in console.consumptionTracking.scopes.feature %}
+                        "{{ scope }}"{{ "," if not loop.last }}
+                        {% endfor %}
+                    ],
+                    {% else %}
+                    "feature": [],
+                    {% endif %}
+                    "read": [],
+                    "update": []
+                }
+            },
+            {% endif %}
             "approvals": {
                 "disabledFeatures": [
                     {% if console.approvals.disabled_features is defined %}

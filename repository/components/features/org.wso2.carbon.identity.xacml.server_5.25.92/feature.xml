@@ -4,7 +4,7 @@
   <copyright>%copyright</copyright>
   <license url="%licenseURL">%license</license>
   <plugin id="libthrift" unpack="false" version="0.16.0.wso2v1"/>
-  <plugin id="org.apache.santuario.xmlsec" unpack="false" version="2.3.0"/>
+  <plugin id="org.apache.santuario.xmlsec" unpack="false" version="2.3.4"/>
   <plugin id="joda-time" unpack="false" version="2.9.4.wso2v1"/>
   <plugin id="org.wso2.carbon.identity.authenticator.thrift" unpack="false" version="5.25.92"/>
   <plugin id="org.wso2.carbon.identity.entitlement.common" unpack="false" version="5.25.92"/>

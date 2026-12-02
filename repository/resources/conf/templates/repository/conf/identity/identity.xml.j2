@@ -57,9 +57,16 @@
                 and would be deleted during cleanup task -->
                 <CleanUpTimeout>{{session_data.cleanup.expire_pre_session_data_after}}</CleanUpTimeout>
             </TempDataCleanup>
+            <SessionAndTempDataSeparation>
+                <Enable>{{session_data.session_data_persist.session_and_temp_data_separation_enabled.enable}}</Enable>
+            </SessionAndTempDataSeparation>
             <UserSessionMapping>
                 <Enable>{{session_data.persistence.enable_user_session_mapping}}</Enable>
             </UserSessionMapping>
+            <SessionDataStorageOptimization>
+                <Enable>{{session_data.storage_optimization.enable}}</Enable>
+            </SessionDataStorageOptimization>
+            <CheckExistingEntryForDeleteOperationInsert>{{session_data.session_data_persist.check_existing_entry_for_delete_operation_insert}}</CheckExistingEntryForDeleteOperationInsert>
         </SessionDataPersist>
     </JDBCPersistenceManager>
 
@@ -119,6 +126,9 @@
         {% endif %}
         {% if service_provider.fetch_chunk_size is defined %}
         <FetchChunkSize>{{service_provider.fetch_chunk_size}}</FetchChunkSize>
+        {% endif %}
+        {% if service_provider.use_username_as_sub_claim is defined %}
+        <UseUsernameAsSubClaim>{{service_provider.use_username_as_sub_claim}}</UseUsernameAsSubClaim>
         {% endif %}
     </ServiceProviders>
 
@@ -192,6 +202,7 @@
         -->
         {% if oauth.extensions.token_generator is defined %}
         <IdentityOAuthTokenGenerator>{{oauth.extensions.token_generator}}</IdentityOAuthTokenGenerator>
+        <TokenType>{{oauth.extensions.token_type}}</TokenType>
         {% else %}
         <IdentityOAuthTokenGenerator>org.wso2.carbon.identity.oauth2.token.OauthTokenIssuerImpl</IdentityOAuthTokenGenerator>
         {% endif %}
@@ -255,6 +266,8 @@
         <OAuth2DeviceAuthzEPUrl>{{oauth.endpoints.oauth2_device_authz_url}}</OAuth2DeviceAuthzEPUrl>
         <!-- If enabled, resident Idp entity id will be honoured as the issuer location in OpenId Connect Discovery -->
         <UseEntityIdAsIssuerInOidcDiscovery>{{oauth.use_entityid_as_issuer_in_oidc_discovery}}</UseEntityIdAsIssuerInOidcDiscovery>
+        <!-- If enabled, hostname will be used to build the issuer instead of entity ID -->
+        <BuildIssuerWithHostname>{{oauth.build_issuer_with_hostname}}</BuildIssuerWithHostname>
 
         <!-- Default validity period for Authorization Code in seconds -->
         <AuthorizationCodeDefaultValidityPeriod>{{oauth.token_validation.authorization_code_validity}}</AuthorizationCodeDefaultValidityPeriod>
@@ -268,6 +281,8 @@
         <TimestampSkew>{{oauth.timestamp_skew}}</TimestampSkew>
         <!-- Enable renewal of refresh token for refresh_token grant -->
         <RenewRefreshTokenForRefreshGrant>{{oauth.token_renewal.renew_refresh_token}}</RenewRefreshTokenForRefreshGrant>
+        <!-- Enable the authenticated user validation config for refresh grant -->
+        <ValidateAuthenticatedUserForRefreshGrant>{{oauth.token_renewal.validate_authenticated_user_for_refresh_grant}}</ValidateAuthenticatedUserForRefreshGrant>
         <!-- Enable Extend renews refresh token expiry time -->
         <ExtendRenewedRefreshTokenExpiryTime>{{oauth.token_renewal.extend_refresh_token_expiry_time_on_renewal}}</ExtendRenewedRefreshTokenExpiryTime>
         <!-- Process the token before storing it in database, e.g. encrypting -->
@@ -286,6 +301,56 @@
         <EnableClientSecretHash>{{oauth.hash_tokens_and_secrets}}</EnableClientSecretHash>
         <!-- If the user is a federated, user will not be able to access claims from local userstore even if the username matches -->
         <MapFederatedUsersToLocal>{{oauth.map_federated_users_to_local}}</MapFederatedUsersToLocal>
+
+        <!-- Supported Response Modes -->
+        <SupportedResponseModes>
+            <SupportedResponseMode>
+                <ResponseModeName>query</ResponseModeName>
+                <ResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.QueryResponseModeProvider</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            <SupportedResponseMode>
+                <ResponseModeName>fragment</ResponseModeName>
+                <ResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.FragmentResponseModeProvider</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            <SupportedResponseMode>
+                <ResponseModeName>form_post</ResponseModeName>
+                <ResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.FormPostResponseModeProvider</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            {% if oauth.jarm.enable is sameas true %}
+            {% if oauth.jarm.jwt.enable is sameas true %}
+            <SupportedResponseMode>
+                <ResponseModeName>jwt</ResponseModeName>
+                <ResponseModeProviderClass>{{oauth.jarm.response_mode.jwt.class}}</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            {% endif %}
+            {% if oauth.jarm.query_jwt.enable is sameas true %}
+            <SupportedResponseMode>
+                <ResponseModeName>query.jwt</ResponseModeName>
+                <ResponseModeProviderClass>{{oauth.jarm.response_mode.query_jwt.class}}</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            {% endif %}
+            {% if oauth.jarm.fragment_jwt.enable is sameas true %}
+            <SupportedResponseMode>
+                <ResponseModeName>fragment.jwt</ResponseModeName>
+                <ResponseModeProviderClass>{{oauth.jarm.response_mode.fragment_jwt.class}}</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            {% endif %}
+            {% if oauth.jarm.form_post_jwt.enable is sameas true %}
+            <SupportedResponseMode>
+                <ResponseModeName>form_post.jwt</ResponseModeName>
+                <ResponseModeProviderClass>{{oauth.jarm.response_mode.form_post_jwt.class}}</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            {% endif %}
+            {% endif %}
+        </SupportedResponseModes>
+
+        <DefaultResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.DefaultResponseModeProvider</DefaultResponseModeProviderClass>
+
+        {% if oauth.jarm.enable is sameas true %}
+        <!-- Validity period for jarm response jwt in seconds -->
+        <JARMResponseJwtValidityPeriodInSeconds>{{oauth.jarm.jarm_response_jwt_validity}}</JARMResponseJwtValidityPeriodInSeconds>
+        {% endif %}
+
         <!-- Supported Response Types -->
         <SupportedResponseTypes>
             {% if oauth.response_type.token.enable is sameas true %}
@@ -361,6 +426,7 @@
                 {% if oauth.grant_type.authorization_code.grant_validator is defined %}
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.authorization_code.grant_validator}}</GrantTypeValidatorImplClass>
                 {% endif %}
+                <PublicClientAllowed>{{oauth.grant_type.authorization_code.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.password.enable is sameas true %}
@@ -370,6 +436,7 @@
                 {% if oauth.grant_type.password.grant_validator is defined %}
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.password.grant_validator}}</GrantTypeValidatorImplClass>
                 {% endif %}
+                <PublicClientAllowed>{{oauth.grant_type.password.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.refresh_token.enable is sameas true %}
@@ -379,6 +446,7 @@
                 {% if oauth.grant_type.refresh_token.grant_validator is defined %}
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.refresh_token.grant_validator}}</GrantTypeValidatorImplClass>
                 {% endif %}
+                <PublicClientAllowed>{{oauth.grant_type.refresh_token.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.client_credentials.enable is sameas true %}
@@ -390,6 +458,7 @@
                 {% endif %}
                 <IsRefreshTokenAllowed>{{oauth.grant_type.client_credentials.allow_refresh_tokens}}</IsRefreshTokenAllowed>
                 <IdTokenAllowed>{{oauth.grant_type.client_credentials.allow_id_token}}</IdTokenAllowed>
+                <PublicClientAllowed>{{oauth.grant_type.client_credentials.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.saml_bearer.enable is sameas true %}
@@ -399,6 +468,7 @@
                 {% if oauth.grant_type.saml_bearer.grant_validator is defined %}
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.saml_bearer.grant_validator}}</GrantTypeValidatorImplClass>
                 {% endif %}
+                <PublicClientAllowed>{{oauth.grant_type.saml_bearer.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.iwa_ntlm.enable is sameas true %}
@@ -408,6 +478,7 @@
                 {% if oauth.grant_type.iwa_ntlm.grant_validator is defined %}
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.iwa_ntlm.grant_validator}}</GrantTypeValidatorImplClass>
                 {% endif %}
+                <PublicClientAllowed>{{oauth.grant_type.iwa_ntlm.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.jwt_bearer.enable is sameas true %}
@@ -416,6 +487,7 @@
                 <GrantTypeHandlerImplClass>{{oauth.grant_type.jwt_bearer.grant_handler}}</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.jwt_bearer.grant_validator}}</GrantTypeValidatorImplClass>
                 <IsRefreshTokenAllowed>{{oauth.grant_type.jwt_bearer.allow_refresh_tokens}}</IsRefreshTokenAllowed>
+                <PublicClientAllowed>{{oauth.grant_type.jwt_bearer.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.kerberos.enable is sameas true %}
@@ -423,6 +495,7 @@
                 <GrantTypeName>kerberos</GrantTypeName>
                 <GrantTypeHandlerImplClass>{{oauth.grant_type.kerberos.grant_handler}}</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.kerberos.grant_validator}}</GrantTypeValidatorImplClass>
+                <PublicClientAllowed>{{oauth.grant_type.kerberos.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.account_switch.enable is sameas true %}
@@ -430,6 +503,7 @@
                 <GrantTypeName>account_switch</GrantTypeName>
                 <GrantTypeHandlerImplClass>{{oauth.grant_type.account_switch.grant_handler}}</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.account_switch.grant_validator}}</GrantTypeValidatorImplClass>
+                <PublicClientAllowed>{{oauth.grant_type.account_switch.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% if oauth.grant_type.device_code.enable is sameas true %}
@@ -438,6 +512,7 @@
                 <GrantTypeHandlerImplClass>{{oauth.grant_type.device_code.grant_handler}}</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>{{oauth.grant_type.device_code.grant_validator}}</GrantTypeValidatorImplClass>
                 <IdTokenAllowed>true</IdTokenAllowed>
+                <PublicClientAllowed>{{oauth.grant_type.device_code.allow_public_client}}</PublicClientAllowed>
             </SupportedGrantType>
             {% endif %}
             {% for grant_type in oauth.custom_grant_type %}
@@ -485,6 +560,7 @@
            {% for token_type in oauth.extensions.token_types %}
            <SupportedTokenType>
               <TokenTypeName>{{token_type.name}}</TokenTypeName>
+              <TokenType>{{token_type.type}}</TokenType>
               <TokenTypeImplClass>{{token_type.issuer}}</TokenTypeImplClass>
               {% if token_type.persist_access_token_alias is defined %}
               <PersistAccessTokenAlias>{{token_type.persist_access_token_alias}}</PersistAccessTokenAlias>
@@ -498,12 +574,12 @@
            {% for callback_handler in oauth.extensions.callback_handlers %}
               <OAuthCallbackHandler Class="{{callback_handler.class}}">
                 {% if callback_handler.priority is defined %}
-                    <Priority Value="{{callback_handler.priority}}"/>
+                    <Priority>{{callback_handler.priority}}</Priority>
                 {% endif %}
                 {% if callback_handler.properties is defined %}
                   <Properties>
                     {% for key,value in callback_handler.properties.items() %}
-                      <Properties> name="{{key}}">{{value}} </Properties>
+                      <Property Name="{{key}}">{{value}}</Property>
                     {% endfor %}
                   </Properties>
                  {% endif %}
@@ -541,6 +617,7 @@
         Supported versions: IS 5.8.1  onwards
         -->
         <ScopeValidationEnabledForAuthzCodeAndImplicitGrant>{{oauth.scope_validator.authz_implicit.enable}}</ScopeValidationEnabledForAuthzCodeAndImplicitGrant>
+        <ScopeValidationPreserveCaseSensitivity>{{oauth.scope_validator.preserve_case_sensitivity}}</ScopeValidationPreserveCaseSensitivity>
 
 
         <!-- Scope handlers list. The handlers registered here will be executed at the scope validation phase while
@@ -622,6 +699,14 @@
             <EnableJWTCache>{{jwt.enable_jwt_cache}}</EnableJWTCache>
             {% else %}
             <EnableJWTCache>{{oauth.grant_type.jwt.enable_jwt_cache}}</EnableJWTCache>
+            {% endif %}
+
+            <!-- When enabling this configuration, you must enable 'Use user store domain in local subject identifier'.
+            configuration in the SP issuing the id token for exchange. If not, we will not be able to identify the
+            user store domain for the local user.
+             -->
+            {% if oauth.grant_type.jwt.enable_token_exchange_for_local_users_with_resident_idp is defined %}
+            <EnableTokenExchangeForLocalUsersWithResidentIdP>{{oauth.grant_type.jwt.enable_token_exchange_for_local_users_with_resident_idp}}</EnableTokenExchangeForLocalUsersWithResidentIdP>
             {% endif %}
         </JWTGrant>
 
@@ -774,6 +859,11 @@
                 {% endif %}
             </FAPI>
             {% endif %}
+
+            <!-- Configuration to allow the client id to be used as a logout parameter. -->
+            <OIDCLogoutParameters>
+                <UseClientID>{{oauth.oidc.logout_params.use_client_id}}</UseClientID>
+            </OIDCLogoutParameters>
         </OpenIDConnect>
 
         <!-- OIDCSessionStateManager configuration -->
@@ -805,6 +895,23 @@
             <Enable>true</Enable>
             <PoolSize>0</PoolSize>
             <RetryCount>{{oauth.token_generation.retry_count_on_persistence_failures}}</RetryCount>
+            <!-- Determines whether access tokens should be persisted in the database.
+                 Default: true. Set to false to enable the non-persistent access token feature. -->
+            <PersistAccessToken>{{oauth.token_persistence.persist_access_token | default(true)}}</PersistAccessToken>
+            <!-- Determines whether refresh tokens should be persisted in the database.
+                 Default: true. Set to false to enable the non-persistent refresh token feature.
+                 Note: This feature is only subject to use with non-persistent access token feature. -->
+            <PersistRefreshToken>{{oauth.token_persistence.persist_refresh_token | default(true)}}</PersistRefreshToken>
+            <!-- Applicable when non-persistent access tokens are enabled.
+                 Determines whether revoked access tokens should still be retained.
+                 Default: true. -->
+            {% if oauth.token_persistence.retain_revoked_token is defined %}
+            <KeepRevokedAccessTokens>{{ oauth.token_persistence.retain_revoked_token }}</KeepRevokedAccessTokens>
+            {% elif oauth.token_persistence.retain_revoked_access_token is defined %}
+            <KeepRevokedAccessTokens>{{ oauth.token_persistence.retain_revoked_access_token }}</KeepRevokedAccessTokens>
+            {% else %}
+            <KeepRevokedAccessTokens>true</KeepRevokedAccessTokens>
+            {% endif %}
         </TokenPersistence>
 
         <!--
@@ -847,6 +954,10 @@
 
         <PublishPasswordGrantLogin>{{analytics.publish_password_grant_logins}}</PublishPasswordGrantLogin>
 
+        <PasswordGrant>
+            <UseShowAuthFailureReason>{{oauth.password_grant.use_show_auth_failure_reason}}</UseShowAuthFailureReason>
+        </PasswordGrant>
+
         <!--
         By enabling this property, application role permission will require to view the OAuth app in DCRM.
 
@@ -880,6 +991,23 @@
         -->
         <EnableJWTTokenValidationDuringIntrospection>{{oauth.enable_jwt_token_validation_during_introspection}}</EnableJWTTokenValidationDuringIntrospection>
 
+        <!-- Configuration for allowing users to hexify the x5t parameter in JWT token -->
+        {% if oauth.jwt_x5t_hexify_required is defined %}
+        <JWTX5tHexifyingRequired>{{oauth.jwt_x5t_hexify_required}}</JWTX5tHexifyingRequired>
+        {% else %}
+        <JWTX5tHexifyingRequired>true</JWTX5tHexifyingRequired>
+        {% endif %}
+
+        <!-- Configuration for allowing users to enable the x5t#s256 parameter in JWT token -->
+        {% if oauth.jwt_x5t_s256_enabled is defined %}
+        <JWTX5tS256Enabled>{{oauth.jwt_x5t_s256_enabled}}</JWTX5tS256Enabled>
+        {% endif %}
+
+        <!-- Configuration for allowing users to enable the x5t parameter in JWT token -->
+        {% if oauth.jwt_x5t_enabled is defined %}
+        <JWTX5tEnabled>{{oauth.jwt_x5t_enabled}}</JWTX5tEnabled>
+        {% endif %}
+
         {% if oauth.enable_system_level_internal_scope_management is defined %}
         <!--
         Configuration to maintain backward compatibility to manage the internal scope - permission  binding per tenant.
@@ -899,6 +1027,15 @@
         </AllowedScopes>
         {% endif %}
 
+        {% if oauth.default_requested_scopes is defined %}
+        <!-- Configuration to pass a list of default requested scopes. -->
+        <DefaultRequestedScopes>
+            {%for scope in oauth.default_requested_scopes%}
+            <Scope>{{scope}}</Scope>
+            {% endfor %}
+        </DefaultRequestedScopes>
+        {% endif %}
+
         {% if oauth.drop_unregistered_scopes is defined %}
         <!--
         By enabling this config, any unregistered scopes(excluding internal scopes and allowed scopes)
@@ -907,12 +1044,20 @@
         -->
         <DropUnregisteredScopes>{{oauth.drop_unregistered_scopes}}</DropUnregisteredScopes>
         {% endif %}
+
+        {% if oauth.drop_unrequested_oidc_scopes is defined %}
+        <DropUnrequestedOIDCScopes>{{oauth.drop_unrequested_oidc_scopes}}</DropUnrequestedOIDCScopes>
+        {% endif %}
         {% if oauth.client_id_validation_regex is defined %}
         <ClientIdValidationRegex>{{oauth.client_id_validation_regex}}</ClientIdValidationRegex>
         {% endif %}
 
         <!-- Configuration for allowing users to introspect tokens from other tenants. -->
         <AllowCrossTenantTokenIntrospection>{{oauth.introspect.allow_cross_tenant}}</AllowCrossTenantTokenIntrospection>
+
+        {% if oauth.add_tenant_domain_to_access_token is defined %}
+        <AddTenantDomainToAccessToken>{{oauth.add_tenant_domain_to_access_token}}</AddTenantDomainToAccessToken>
+        {% endif %}
 
         {% if oauth.jwt.renew_token_without_revoking_existing is defined %}
         <JWT>
@@ -928,6 +1073,46 @@
             </RenewTokenWithoutRevokingExisting>
         </JWT>
         {% endif %}
+
+        <!-- Configuration to enable setting local IDP generated AMR values with the values sent by the used idp. -->
+        <ReplaceDefaultAMRValuesWithIDPSentValues>{{replace_amr_value_with_idp_sent_values.enable}}</ReplaceDefaultAMRValuesWithIDPSentValues>
+
+        <TokenBindingReference>
+            <RevokeAllSSOTokens>{{oauth.token_binding_reference.revoke_all_sso_tokens}}</RevokeAllSSOTokens>
+        </TokenBindingReference>
+
+        <KeepOIDCScopesInConsentURL>{{oauth.keep_oidc_scopes_in_consent_url}}</KeepOIDCScopesInConsentURL>
+
+       <!--
+       By enabling this config, error messages returned with an invalid client id will not include the client id.
+       Default value : false
+       -->
+       {% if oauth.remove_clientid_from_error_msg is defined %}
+       <RemoveClientIdFromErrorMsg>{{oauth.remove_clientid_from_error_msg}}</RemoveClientIdFromErrorMsg>
+       {% endif %}
+
+       <ReturnRolesFromGroupsInToken>{{oauth.token_generation.return_roles_from_groups}}</ReturnRolesFromGroupsInToken>
+       <!--
+           Disable this property to use the updated session-bound token behavior for OAuth tokens.
+           Default value : true
+       -->
+       <EnableLegacySessionBoundTokenBehaviour>{{oauth.enable_legacy_session_bound_token_behaviour}}</EnableLegacySessionBoundTokenBehaviour>
+       <!--
+           Enable this property to allow session bound tokens even after the idle session expiry.
+           Default value : false
+       -->
+       <AllowSessionBoundTokensAfterIdleSessionExpiry>{{oauth.allow_session_bound_tokens_after_idle_session_expiry}}</AllowSessionBoundTokensAfterIdleSessionExpiry>
+
+        <!--
+            Enable this property to enforce literal characters in OAuth callback URLs.
+            Default value : false
+        -->
+        <Callback>
+            <EnforceLiteralCharacters>{{oauth.callback.enforce_literal_characters}}</EnforceLiteralCharacters>
+        </Callback>
+        <HashScopes>
+            <SkipTrimming>{{oauth.hash_scopes.skip_trimming}}</SkipTrimming>
+        </HashScopes>
     </OAuth>
 
     <RestApiAuthentication>
@@ -941,6 +1126,7 @@
     -->
     <AdaptiveAuth>
    	    <ScriptEngine>{{AdaptiveAuth.ScriptEngine}}</ScriptEngine>
+   	    <LimitScriptEngineCreation>{{AdaptiveAuth.LimitScriptEngineCreation}}</LimitScriptEngineCreation>
     </AdaptiveAuth>
 
     <MultifactorAuthentication>
@@ -998,10 +1184,19 @@
         <SAML2AuthenticationRequestValidityPeriod>{{saml.request_validity_period}}</SAML2AuthenticationRequestValidityPeriod>
         <SAMLSPCertificateExpiryValidationEnabled>{{saml.enable_saml_sp_certificate_expiry_validation}}</SAMLSPCertificateExpiryValidationEnabled>
         <SAMLIdpInitLogoutResponseSigningEnabled>{{saml.enable_saml_idp_init_logout_response_signing}}</SAMLIdpInitLogoutResponseSigningEnabled>
+        <SAMLValidateAssertionConsumerURLForSignedRequests>{{saml.validate_assertion_consumer_url_for_signed_requests}}</SAMLValidateAssertionConsumerURLForSignedRequests>
+        <SendSAMLAuthFailureResponseToSP>{{saml.send_saml_auth_failure_response_to_sp}}</SendSAMLAuthFailureResponseToSP>
         <SAML2AuthnRequestsSigningEnabled>{{saml.metadata.enable_authentication_requests_signing}}</SAML2AuthnRequestsSigningEnabled>
+        <EnableSAMLErrorResponseSigning>{{saml.enable_saml_error_response_signing}}</EnableSAMLErrorResponseSigning>
         <SAMLAssertionEncyptWithAppCert>{{saml.metadata.assertion_encrypt_with_app_cert}}</SAMLAssertionEncyptWithAppCert>
         {% if saml.metadata.define_name_id_policy_if_unspecified is defined %}
             <SAML2AuthnRequestNameIdPolicyDefinedIfUnspecified>{{saml.metadata.define_name_id_policy_if_unspecified}}</SAML2AuthnRequestNameIdPolicyDefinedIfUnspecified>
+        {% endif %}
+        {% if saml.separate_multi_attributes_from_idp is defined %}
+           <SeparateMultiAttributesFromIdP>{{saml.separate_multi_attributes_from_idp}}</SeparateMultiAttributesFromIdP>
+        {% endif %}
+        {% if saml.return_valid_name_id_format is defined %}
+            <ReturnValidNameIDFormat>{{saml.return_valid_name_id_format}}</ReturnValidNameIDFormat>
         {% endif %}
     </SSOService>
 
@@ -1036,6 +1231,7 @@
         <TokenStoreClassName>{{passive_sts.token_store_class}}</TokenStoreClassName>
         <SLOHostNameVerificationEnabled>{{passive_sts.slo.host_name_verification}}</SLOHostNameVerificationEnabled>
         <DisableAppliesToInPassiveSTSResponse>{{passive_sts.disable_applies_to_in_response}}</DisableAppliesToInPassiveSTSResponse>
+        <EnableLogoutWreplyValidation>{{passive_sts.enable_logout_wreply_validation}}</EnableLogoutWreplyValidation>
     </PassiveSTS>
 
     <EntitlementSettings>
@@ -1050,6 +1246,9 @@
             <!-- Enable this element to mention the host-name of your IS machine -->
             <ThriftHostName>{{entitlement.thrift.hostname}}</ThriftHostName>
         </ThirftBasedEntitlementConfig>
+        <XacmlPolicyStatus>
+            <UseLastStatusOnly>{{identity.entitlement.xacml_policy_status.use_last_status_only}}</UseLastStatusOnly>
+        </XacmlPolicyStatus>
     </EntitlementSettings>
 
     <SCIM>
@@ -1087,6 +1286,9 @@
             -->
             <ComplexMultiValuedAttributeSupportEnabled>{{scim.enable_complex_multivalued_attribute_support}}</ComplexMultiValuedAttributeSupportEnabled>
         </SCIMAuthenticators>
+
+        <!-- Restrict federated users from accessing the endpoint -->
+        <RestrictFederatedUserAccess>{{scim.restrict_federated_user_access}}</RestrictFederatedUserAccess>
     </SCIM>
 
     <SCIM2>
@@ -1166,6 +1368,50 @@
         -->
         <ConsiderTotalRecordsForTotalResultOfLDAP>{{scim2.consider_total_records_for_total_results_of_ldap}}</ConsiderTotalRecordsForTotalResultOfLDAP>
 
+        <!--
+            If you want to get the error code appended to the password policy violation error detail,
+            then enable this property value.
+            Default value : false
+            Supported versions : IS 6.0.0 onwards
+        -->
+        {% if scim2.enable_error_code_for_password_policy_violations is defined %}
+            <EnableErrorCodeForPasswordPolicyViolation>{{scim2.enable_error_code_for_password_policy_violations}}</EnableErrorCodeForPasswordPolicyViolation>
+        {% endif %}
+        <!--
+            Configuration to specify which claims should be blocked from being updating in the
+            SCIM2 /Me endpoint for better security and privacy.
+        -->
+        {% if scim2.me.blocked_claims is defined or scim2.me.extended_blocked_claims is defined %}
+        <Me>
+            <!--
+                List of claims that are blocked from being updating via SCIM2/Me endpoint.
+            -->
+            {% if scim2.me.blocked_claims is defined and scim2.me.blocked_claims|length %}
+            <BlockedClaims>
+                {% for claim in scim2.me.blocked_claims %}
+                <BlockedClaim>{{claim}}</BlockedClaim>
+                {% endfor %}
+            </BlockedClaims>
+            {% else %}
+            <BlockedClaims></BlockedClaims>
+            {% endif %}
+
+            <!--
+                Extended list of claims that are blocked from being updating via SCIM2/Me endpoint.
+                This provides additional blocking configuration for more granular control.
+                Default: Empty (no claims are blocked)
+            -->
+            {% if scim2.me.extended_blocked_claims is defined and scim2.me.extended_blocked_claims|length %}
+            <ExtendedBlockedClaims>
+                {% for claim in scim2.me.extended_blocked_claims %}
+                <ExtendedBlockedClaim>{{claim}}</ExtendedBlockedClaim>
+                {% endfor %}
+            </ExtendedBlockedClaims>
+            {% else %}
+            <ExtendedBlockedClaims></ExtendedBlockedClaims>
+            {% endif %}
+        </Me>
+        {% endif %}
     </SCIM2>
 
       <Recovery>
@@ -1189,6 +1435,13 @@
                 <ExpiryTime>
                     <smsOtp>{{identity_mgt.password_reset_sms.sms_otp_validity}}</smsOtp>
                 </ExpiryTime>
+                <OTP>
+                    <SendOTPInEmail>{{identity_mgt.password_reset_email.otp.send_otp_in_email}}</SendOTPInEmail>
+                    <UseUppercaseInOtp>{{identity_mgt.password_reset_email.otp.use_uppercase_in_otp}}</UseUppercaseInOtp>
+                    <UseLowercaseInOtp>{{identity_mgt.password_reset_email.otp.use_lowercase_in_otp}}</UseLowercaseInOtp>
+                    <UseNumericInOtp>{{identity_mgt.password_reset_email.otp.use_numeric_in_otp}}</UseNumericInOtp>
+                    <OTPLength>{{identity_mgt.password_reset_email.otp.otp_length}}</OTPLength>
+                </OTP>
                 <smsOtp>
                     <Regex>{{identity_mgt.password_reset_sms.sms_otp_regex}}</Regex>
                 </smsOtp>
@@ -1239,6 +1492,7 @@
                 questions.
              -->
             <MinQuestionsToAnswer>{{identity_mgt.challenge_questions.min_required_answers}}</MinQuestionsToAnswer>
+            <SkipSendingQuestionsInUrl>{{identity_mgt.challenge_questions.skip_sending_questions_in_url}}</SkipSendingQuestionsInUrl>
         </Question>
         <ExpiryTime>{{identity_mgt.password_reset_email.reset_mail_validity}}</ExpiryTime>
         <NotifySuccess>{{identity_mgt.password_reset_email.notify_on_reset}}</NotifySuccess>
@@ -1253,6 +1507,7 @@
         <NotifyUserExistence>{{identity_mgt.recovery.notify_user_existence}}</NotifyUserExistence>
         <!--Whether to notify the user if the user account is locked/disabled-->
         <NotifyUserAccountStatus>{{identity_mgt.recovery.notify_user_account_status}}</NotifyUserAccountStatus>
+        <HideUserExistence>{{identity_mgt.recovery.hide_user_existence}}</HideUserExistence>
         <CallbackRegex>{{identity_mgt.recovery.callback_url}}</CallbackRegex>
         <ErrorMessage>
             <EnableDetailedErrorMessages>{{identity_mgt.recovery.enable_detailed_error_messages}}</EnableDetailedErrorMessages>
@@ -1272,6 +1527,13 @@
 
     <EmailVerification>
         <Enable>{{identity_mgt.user_onboarding.enable_email_verification}}</Enable>
+        <OTP>
+            <SendOTPInEmail>{{identity_mgt.user_onboarding.otp.send_otp_in_email}}</SendOTPInEmail>
+            <UseUppercaseInOtp>{{identity_mgt.user_onboarding.otp.use_uppercase_in_otp}}</UseUppercaseInOtp>
+            <UseLowercaseInOtp>{{identity_mgt.user_onboarding.otp.use_lowercase_in_otp}}</UseLowercaseInOtp>
+            <UseNumericInOtp>{{identity_mgt.user_onboarding.otp.use_numeric_in_otp}}</UseNumericInOtp>
+            <OTPLength>{{identity_mgt.user_onboarding.otp.otp_length}}</OTPLength>
+        </OTP>
         <ExpiryTime>{{identity_mgt.user_onboarding.verification_email_validity}}</ExpiryTime>
         <LockOnCreation>{{identity_mgt.user_onboarding.lock_on_creation}}</LockOnCreation>
         <Notification>
@@ -1285,6 +1547,7 @@
             <PasswordGenerator>{{identity_mgt.user_onboarding.password_generator}}</PasswordGenerator>
             <DisableRandomValueForCredentials>{{identity_mgt.user_onboarding.disable_random_value_for_credentials}}</DisableRandomValueForCredentials>
         </AskPassword>
+        <DisableNotifyUnlockState>{{identity_mgt.user_onboarding.disable_notify_unlock_state}}</DisableNotifyUnlockState>
     </EmailVerification>
 
     <TenantRegistrationVerification>
@@ -1295,6 +1558,16 @@
 
     <SelfRegistration>
         <Enable>{{identity_mgt.user_self_registration.allow_self_registration}}</Enable>
+        <OTP>
+            <SendOTPInEmail>{{identity_mgt.user_self_registration.otp.send_otp_in_email}}</SendOTPInEmail>
+            <UseUppercaseInOtp>{{identity_mgt.user_self_registration.otp.use_uppercase_in_otp}}</UseUppercaseInOtp>
+            <UseLowercaseInOtp>{{identity_mgt.user_self_registration.otp.use_lowercase_in_otp}}</UseLowercaseInOtp>
+            <UseNumericInOtp>{{identity_mgt.user_self_registration.otp.use_numeric_in_otp}}</UseNumericInOtp>
+            <OTPLength>{{identity_mgt.user_self_registration.otp.otp_length}}</OTPLength>
+        </OTP>
+        <SMSOTP>
+            <Regex>{{identity_mgt.password_reset_sms.sms_otp_regex}}</Regex>
+        </SMSOTP>
         <EnableAccountLockForVerifiedPreferredChannel>{{identity_mgt.user_self_registration.enable_account_lock_for_verified_preferred_channel}}</EnableAccountLockForVerifiedPreferredChannel>
         <API>
             <EnableDetailedResponseBody>{{identity_mgt.user_self_registration.enable_detailed_api_response}}</EnableDetailedResponseBody>
@@ -1329,6 +1602,13 @@
             <SMSOTP>
                 <ExpiryTime>{{identity_mgt.lite_user_registration.verification_sms_validity}}</ExpiryTime>
             </SMSOTP>
+            <OTP>
+                <SendOTPInEmail>{{identity_mgt.lite_user_registration.otp.send_otp_in_email}}</SendOTPInEmail>
+                <UseUppercaseInOtp>{{identity_mgt.lite_user_registration.otp.use_uppercase_in_otp}}</UseUppercaseInOtp>
+                <UseLowercaseInOtp>{{identity_mgt.lite_user_registration.otp.use_lowercase_in_otp}}</UseLowercaseInOtp>
+                <UseNumericInOtp>{{identity_mgt.lite_user_registration.otp.use_numeric_in_otp}}</UseNumericInOtp>
+                <OTPLength>{{identity_mgt.lite_user_registration.otp.otp_length}}</OTPLength>
+            </OTP>
         </VerificationCode>
         <CallbackRegex>{{identity_mgt.lite_user_registration.callback_url}}</CallbackRegex>
         <ResendVerificationOnUserExistence>{{identity_mgt.lite_user_registration.resend_verification_on_user_existence}}</ResendVerificationOnUserExistence>
@@ -1360,6 +1640,13 @@
                 </VerificationCode>
              </VerificationOnUpdate>
         </Claim>
+        <OTP>
+            <SendOTPInEmail>{{identity_mgt.user_claim_update.otp.send_otp_in_email}}</SendOTPInEmail>
+            <UseUppercaseInOtp>{{identity_mgt.user_claim_update.otp.use_uppercase_in_otp}}</UseUppercaseInOtp>
+            <UseLowercaseInOtp>{{identity_mgt.user_claim_update.otp.use_lowercase_in_otp}}</UseLowercaseInOtp>
+            <UseNumericInOtp>{{identity_mgt.user_claim_update.otp.use_numeric_in_otp}}</UseNumericInOtp>
+            <OTPLength>{{identity_mgt.user_claim_update.otp.otp_length}}</OTPLength>
+        </OTP>
         <!-- When updating the claim value, the verification notification can be controlled by sending an additional
         temporary claim ('verifyEmail'/'verifyMobile') along with the update request. To enable this option,
         'UseVerifyClaim' should be set to true. -->
@@ -1367,10 +1654,12 @@
           <!-- When updating the claim value, it can be validated against the provided regex pattern.
           To enable this option,'EnableUserClaimInputRegexValidation' should be set to true. -->
           <EnableUserClaimInputRegexValidation>{{identity_mgt.enable_user_claim_input_regex_validation}}</EnableUserClaimInputRegexValidation>
+        <RestrictImmutableLocalClaimUpdate>{{identity_mgt.user_claim_update.restrict_immutable_local_claim_update}}</RestrictImmutableLocalClaimUpdate>
     </UserClaimUpdate>
 
      <AccountSuspension>
         <UseIdentityClaims>{{identity_mgt_account_suspension.use_identity_claims}}</UseIdentityClaims>
+        <ExcludeDisabledLockedUsers>{{identity_mgt_account_suspension.exclude_disabled_locked_users}}</ExcludeDisabledLockedUsers>
      </AccountSuspension>
 
      <SCIM2MultiAttributeFiltering>
@@ -1417,17 +1706,20 @@
         to returns all the unmapped roles.
     -->
 
-    {% if idp_role_management.return_only_mapped_local_roles is defined %}
-        <FederatedRoleManagement>
+    <FederatedRoleManagement>
+        <!--
+            This configuration is used to send only the mapped local roles.
+            The default value of the configuration is set to true.
+            Disabling this configuration is only recommended for the backward compatibility with the previous behaviour
+            of IDP role to local role mappings if needed.
+        -->
+        {% if idp_role_management.return_only_mapped_local_roles is defined %}
             <ReturnOnlyMappedLocalRoles>{{idp_role_management.return_only_mapped_local_roles}}</ReturnOnlyMappedLocalRoles>
+        {% endif %}
         {% if idp_role_management.return_manually_added_local_roles is defined %}
             <ReturnManuallyAddedLocalRoles>{{idp_role_management.return_manually_added_local_roles}}</ReturnManuallyAddedLocalRoles>
         {% endif %}
-        {% if idp_role_management.enable_role_mapping_for_jwt is defined %}
-            <EnableIDPRoleMappingForJWT>{{idp_role_management.enable_role_mapping_for_jwt}}</EnableIDPRoleMappingForJWT>
-        {% endif %}
-        </FederatedRoleManagement>
-    {% endif %}
+    </FederatedRoleManagement>
 
     <EnableAskPasswordAdminUI>{{identity_mgt.user_onboarding.ask_password_from_user}}</EnableAskPasswordAdminUI>
 
@@ -1438,6 +1730,9 @@
         <CheckAccountExist>{{authentication_policy.check_account_exist}}</CheckAccountExist>
         {% if authentication_policy.disable_account_lock_handler is defined %}
         <DisableAccountLockHandler>{{authentication_policy.disable_account_lock_handler}}</DisableAccountLockHandler>
+        {% endif %}
+        {% if authentication_policy.pre_authentication_account_lock_check is defined %}
+        <PreAuthenticationAccountLockCheck>{{authentication_policy.pre_authentication_account_lock_check}}</PreAuthenticationAccountLockCheck>
         {% endif %}
     </AuthenticationPolicy>
 
@@ -1468,6 +1763,7 @@
 
     <JITProvisioning>
         <UserNameProvisioningUI>{{authentication.jit_provisioning.username_provisioning_url}}</UserNameProvisioningUI>
+        <AutofillUsernameFieldWithSubjectAttribute>{{authentication.jit_provisioning.autofill_username_field_with_subject_attribute}}</AutofillUsernameFieldWithSubjectAttribute>
         <PasswordProvisioningUI>{{authentication.jit_provisioning.password_provisioning_url}}</PasswordProvisioningUI>
         <EnableEnhancedFeature>{{authentication.jit_provisioning.enable_enhanced_feature}}</EnableEnhancedFeature>
         <!-- Claims which must not delete during the syncing process of existing claim mappings with IDP claim mappings
@@ -1480,7 +1776,11 @@
         {% if authentication.jit_provisioning.preserve_locally_added_claims is defined %}
         <PreserveLocallyAddedClaims>{{authentication.jit_provisioning.preserve_locally_added_claims}}</PreserveLocallyAddedClaims>
         {% endif %}
-
+        {% if authentication.jit_provisioning.allow_idp_login is defined %}
+            <AllowLoginToIDP>{{authentication.jit_provisioning.allow_idp_login}}</AllowLoginToIDP>
+        {% endif %}
+        <AllowAssociatingToExistingUser>{{authentication.jit_provisioning.associating_to_existing_user | default(true)}}</AllowAssociatingToExistingUser>
+        <RetainEmailDomainOnProvisioning>{{authentication.jit_provisioning.retain_email_domain_on_provisioning}}</RetainEmailDomainOnProvisioning>
     </JITProvisioning>
 
     <!--Application management service configurations-->
@@ -1914,19 +2214,38 @@
 
     <EnableSessionNonceCookie>{{session.nonce.cookie.enabled}}</EnableSessionNonceCookie>
 
+    <!-- Adds whitelisted authenticators to the SessionNonceCookie if they are defined -->
+    {% if session.nonce.cookie.default_whitelist_authenticators is defined or session.nonce.cookie.whitelist_authenticators is defined %}
+        <SessionNonceCookie>
+            {% for whitelist_authenticator in session.nonce.cookie.default_whitelist_authenticators %}
+            <WhitelistedAuthenticator>{{whitelist_authenticator}}</WhitelistedAuthenticator>
+            {% endfor %}
+            {% for whitelist_authenticator in session.nonce.cookie.whitelist_authenticators %}
+            <WhitelistedAuthenticator>{{whitelist_authenticator}}</WhitelistedAuthenticator>
+            {% endfor %}
+        </SessionNonceCookie>
+    {% endif %}
+
     <!-- Config to enable performing validations for expired authentication context cache entry. -->
     <EnableAuthenticationContextExpiryValidation>{{session.authentication.context.expiry.validation}}</EnableAuthenticationContextExpiryValidation>
 
     {% if identity.cookies is defined %}
     <Cookies>
     {% for cookie in identity.cookies %}
-        <Cookie name="{{cookie.name}}" domain="{{cookie.domain}}" httpOnly="{{cookie.httpOnly}}" secure="{{cookie.secure}}" sameSite="{{cookie.sameSite}}" />
+        <Cookie
+        {% for key,value in cookie.items() %}
+            {{key}}="{{value}}"
+        {% endfor %}
+        />
     {% endfor %}
     </Cookies>
     {% endif %}
 
 
     <ResourceAccessControl {% if resource_access_control.default_access_allow is sameas false %} default-access="deny" {% endif %} {% if resource_access_control.disable_scope_validation is sameas true %} disable-scope-validation="true" {% endif %}>
+        <Resource context="(.*)/((\.+)|(.*;+.*)|%2e.*)/(.*)" secured="true" http-method="all" >
+            <Permissions>/</Permissions>
+        </Resource>
         {% for resource in resource.access_control %}
         <Resource context="{{resource.context}}" secured="{{resource.secure}}"
                 {% if resource.allowed_auth_handlers is defined %}
@@ -2020,19 +2339,19 @@
             <Scopes>internal_config_mgt_delete</Scopes>
         </Resource>
 
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="POST">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="POST">
             <Permissions>/permission/admin/manage/identity/configmgt/add</Permissions>
             <Scopes>internal_config_mgt_add</Scopes>
         </Resource>
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="PUT">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="PUT">
             <Permissions>/permission/admin/manage/identity/configmgt/update</Permissions>
             <Scopes>internal_config_mgt_update</Scopes>
         </Resource>
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="GET">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="GET">
             <Permissions>/permission/admin/manage/identity/configmgt/view</Permissions>
             <Scopes>internal_config_mgt_view</Scopes>
         </Resource>
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="DELETE">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="DELETE">
             <Permissions>/permission/admin/manage/identity/configmgt/delete</Permissions>
             <Scopes>internal_config_mgt_delete</Scopes>
         </Resource>
@@ -2083,6 +2402,11 @@
         <Resource context="(.*)/api/server/v1/branding-preference(.*)" secured="true" http-method="DELETE">
             <Permissions>/permission/admin/manage/identity/applicationmgt/update</Permissions>
             <Scopes>internal_application_mgt_update</Scopes>
+        </Resource>
+        
+         <!-- Consumption Data Export API -->
+        <Resource context="(.*)/api/server/v1/export-consumption(.*)" secured="true" http-method="GET">
+            <Permissions>/permission/admin</Permissions>
         </Resource>
 
         <Resource context="(.*)/api/server/v1/validation-rules(.*)" secured="true" http-method="GET">
@@ -2651,10 +2975,18 @@
             <Permissions>none</Permissions>
             <Scopes>internal_login</Scopes>
         </Resource>
+        {% if configs.endpoint.elevate_permission is sameas false %}
         <Resource context="(.*)/api/server/v1/configs(.*)" secured="true" http-method="GET">
             <Permissions>none</Permissions>
             <Scopes>internal_login</Scopes>
         </Resource>
+        {% endif %}
+        {% if configs.endpoint.elevate_permission is not sameas false %}
+        <Resource context="(.*)/api/server/v1/configs(.*)" secured="true" http-method="GET">
+            <Permissions>none</Permissions>
+            <Scopes>internal_identity_mgt_view</Scopes>
+        </Resource>
+        {% endif %}
         <Resource context="(.*)/api/server/v1/(?!(tenants|channel-verified-tenants))(.*)" secured="true" http-method="all">
             <Permissions>/permission/admin/manage/identity/</Permissions>
             <Scopes>internal_identity_mgt_view</Scopes>
@@ -2793,6 +3125,21 @@
     -->
     <EnableLegacySaaSAuthentication>{{authentication.enable_legacy_saas_mode | default(false)}}</EnableLegacySaaSAuthentication>
 
+    <!--
+        SaaS application configurations.
+        Note: SaaS applications are deprecated as of WSO2 Identity Server 7.0.0.
+        These configurations are provided solely for backward compatibility.
+    -->
+    <SaaS>
+        <!--
+            Controls whether cross-tenant operations are permitted within adaptive authentication scripts for SaaS applications.
+            When set to 'false', cross-tenant user operations will be blocked.
+            WARNING: Enabling this introduces a known security risk by allowing adaptive scripts to operate on users from other tenants.
+            Default: false.
+        -->
+        <EnableCrossTenantOperations>{{saas.enable_cross_tenant_operations | default(false)}}</EnableCrossTenantOperations>
+    </SaaS>
+
     <EnablePerUserFunctionalityLocking>{{user.enable_per_user_functionality_locking}}</EnablePerUserFunctionalityLocking>
 
     <TenantContextsToRewrite>
@@ -2916,6 +3263,18 @@
             </HTTPProxy>
             <!-- Configuration for allowing users to get Previous KID value generated using SHA-1 algo from the JWKS endpoint -->
             <AddPreviousVersionKID>{{oauth.jwks_endpoint.add_previous_version_kid}}</AddPreviousVersionKID>
+            <!-- Configuration for allowing users to hexify the x5t parameter in JWKS response -->
+            {% if oauth.jwks_endpoint.is_thumbprint_hexify_required is defined %}
+            <IsThumbprintHexifyRequired>{{oauth.jwks_endpoint.is_thumbprint_hexify_required}}</IsThumbprintHexifyRequired>
+            {% else %}
+            <IsThumbprintHexifyRequired>true</IsThumbprintHexifyRequired>
+            {% endif %}
+            <!-- Configuration for allowing users to enable x5c parameter in JWKS response -->
+            {% if oauth.jwks_endpoint.enable_x5c_in_response is defined %}
+            <EnableX5CInResponse>{{oauth.jwks_endpoint.enable_x5c_in_response}}</EnableX5CInResponse>
+            {% else %}
+            <EnableX5CInResponse>true</EnableX5CInResponse>
+            {% endif %}
         </JWKSEndpoint>
     </JWTValidatorConfigs>
 
@@ -2985,6 +3344,12 @@
         <AuthenticatorNameInAuthConfig>
             <Enable>{{authentication.adaptive.authenticator_name_in_auth_config.enable}}</Enable>
         </AuthenticatorNameInAuthConfig>
+
+        <!-- Whether to use primary key store as a fallback if signature validation fails with context keystore -->
+        <AllowCookieValidationWithPrimaryKeyStore>{{authentication.adaptive.allow_cookie_validation_with_primary_keystore}}</AllowCookieValidationWithPrimaryKeyStore>
+        <RuntimeClaims>
+            <EnablePreviousUserScopedAccess>{{authentication.runtime.claims.enablePreviousUserScopedAccess}}</EnablePreviousUserScopedAccess>
+        </RuntimeClaims>
     </AdaptiveAuth>
 
     <!--Intermediate certificate validation for certificate based requests-->
@@ -3017,13 +3382,29 @@
 
     <!--This configuration is used for X509 Certificate based authentication. -->
 
-    {% if x509.request_header_name is defined and x509.request_header_name|length %}
     <X509>
         <!--During ssl termination at LB, the X509 certificate is passed over the HTTP header. This configuration
         provides the facility to configure HTTP request header name which is configured at LB.  -->
+        {% if x509.request_header_name is defined and x509.request_header_name|length %}
         <X509RequestHeaderName>{{x509.request_header_name}}</X509RequestHeaderName>
+        {% endif %}
+        {% if x509.crl_download_timeout is defined and x509.crl_download_timeout|length %}
+        <CRLDownloadTimeout>{{x509.crl_download_timeout}}</CRLDownloadTimeout>
+        {% endif %}
+        {% if x509.trusted_certificate_validation_enabled is defined %}
+        <TrustedCertificateValidationEnabled>{{x509.trusted_certificate_validation_enabled}}</TrustedCertificateValidationEnabled>
+        {% endif %}
+        {% if x509.trusted_certificate is defined %}
+        <TrustedCertificates>
+            {% for trusted_certificate in x509.trusted_certificate %}
+            <TrustedCertificate>
+                <IssuerDN>{{ trusted_certificate.issuer_dn }}</IssuerDN>
+                <SHA256Thumbprint>{{ trusted_certificate.thumbprint }}</SHA256Thumbprint>
+            </TrustedCertificate>
+            {% endfor %}
+        </TrustedCertificates>
+        {% endif %}
     </X509>
-    {% endif %}
 
     <!-- This configuration specifies the claims that should be logged to "audit.log" upon changes. -->
     {% if audit.log.loggable_user_claim|length %}
@@ -3082,6 +3463,7 @@
 
     <MaximumItemsPerPage>{{pagination.max_items_per_page}}</MaximumItemsPerPage>
     <DefaultItemsPerPage>{{pagination.default_items_per_page}}</DefaultItemsPerPage>
+    <MaximumUsersListPerRole>{{pagination.max_users_list_per_role}}</MaximumUsersListPerRole>
 
     <UserFiltering>
         <ShowDisplayName>{{user_filtering.show_display_name_of_user}}</ShowDisplayName>
@@ -3206,8 +3588,12 @@
 
     <CommonAuthCallerPath>
         <EnableValidation>{{common_auth_caller_path.enable_common_auth_caller_path_validation}}</EnableValidation>
+        <EnableNestedRedirectParams>{{common_auth_caller_path.enable_nested_redirect_params}}</EnableNestedRedirectParams>
         {% if common_auth_caller_path.default_url is defined %}
         <DefaultUrl>{{common_auth_caller_path.default_url}}</DefaultUrl>
+        {% endif %}
+        % if common_auth_caller_path.enable_fallback_to_default_on_no_return_url is defined %}
+        <EnableFallbackToDefaultOnNoReturnUrl>{{common_auth_caller_path.enable_fallback_to_default_on_no_return_url}}</EnableFallbackToDefaultOnNoReturnUrl>
         {% endif %}
     </CommonAuthCallerPath>
 
@@ -3265,6 +3651,29 @@
         </AuthenticationContext>
     {% endif %}
 
+    {% if cache_invalidator.mb.enabled is defined %}
+    <CacheInvalidator>
+        <MB>
+            <Enabled>{{cache_invalidator.mb.enabled}}</Enabled>
+            <Type>{{cache_invalidator.mb.broker_type}}</Type>
+            <InitialNamingFactory>{{cache_invalidator.mb.initial_naming_factory}}</InitialNamingFactory>
+            <ProviderURL>{{cache_invalidator.mb.provider_url}}</ProviderURL>
+            <TopicName>{{cache_invalidator.mb.topic_name}}</TopicName>
+            <ProducerName>{{cache_invalidator.mb.producer_name}}</ProducerName>
+            <Username>{{cache_invalidator.mb.username}}</Username>
+            <Password>{{cache_invalidator.mb.password}}</Password>
+            <HybridMode>{{cache_invalidator.mb.hybrid_mode_enabled}}</HybridMode>
+        </MB>
+        {% for cache_manager in cache_invalidator.sync_block_list.cache_manager %}
+        <CacheManager name="{{cache_manager.name}}">
+            {% for cache_name in cache_manager.list %}
+            <Cache name="{{cache_name}}"/>
+            {% endfor %}
+        </CacheManager>
+        {% endfor %}
+    </CacheInvalidator>
+    {% endif %}
+    
     <!-- Configuration to show the pending user information during the authentication failure attempts. -->
     {% if show_pending_user_information is defined %}
     <ShowPendingUserInformation>{{show_pending_user_information.enable}}</ShowPendingUserInformation>
@@ -3283,4 +3692,191 @@
         {% endfor %}
     </OrganizationLevelEmailBrandingFallbacks>
 
+    <!-- Configuration settings for the API responses -->
+    <APIResponse>
+        <!-- When set to true, it configures the system to return an unauthorized status code (401) in the API response
+         if a request fails due to the account being locked.-->
+        <SetAccountLockUnauthorizedStatusCode>{{api_response.set_account_lock_unauthorized_status_code}}</SetAccountLockUnauthorizedStatusCode>
+        <!-- When set to true, this enables sending a specific authentication failure message in the API response
+         when an account is locked. -->
+        <SetAccountLockAuthFailureReason>{{api_response.set_account_lock_auth_failure_reason}}</SetAccountLockAuthFailureReason>
+    </APIResponse>
+
+    <!-- Configuration settings for the request parameters.  -->
+    <RequestParameters>
+        <AllowSensitiveDataInURL>{{request_parameters.allow_sensitive_data_in_url}}</AllowSensitiveDataInURL>
+        <AllowSensitiveDataInBasicAuth>{{request_parameters.allow_sensitive_data_in_basic_authenticator}}</AllowSensitiveDataInBasicAuth>
+    </RequestParameters>
+
+    <AdminServices>
+        {% if user_registration_admin_service.enable is sameas true %}
+        <UserRegistrationAdminService>
+            <Enable>{{user_registration_admin_service.enable}}</Enable>
+            <AllowedSignUpRoles>{{ user_registration_admin_service.allowed_sign_up_roles | join(',') }}</AllowedSignUpRoles>
+        </UserRegistrationAdminService>
+        {% endif %}
+        {% if user_info_recovery_admin_service.allowed_usernames is defined %}
+        <UserInformationRecoveryService>
+            <AllowedUsers>
+                <Usernames>{{ user_info_recovery_admin_service.allowed_usernames | join(',') }}</Usernames>
+            </AllowedUsers>
+        </UserInformationRecoveryService>
+        {% endif %}
+        {% if policy_editor_service.get_policy_doc.allowed_urls is defined %}
+        <PolicyEditorService>
+            <GetPolicyDoc>
+                <AllowedURLs>{{ policy_editor_service.get_policy_doc.allowed_urls | join(',') }}</AllowedURLs>
+            </GetPolicyDoc>
+        </PolicyEditorService>
+        {% endif %}
+        <TOTPAdminService>
+            <SelfOperations>
+                <Enabled>{{totp_admin_service.self_operations.enabled | default('false')}}</Enabled>
+            </SelfOperations>
+            <Permission>{{totp_admin_service.permission | default('/permission/admin/manage/identity/usermgt/update')}}</Permission>
+        </TOTPAdminService>
+        <ApplicationMgtAdminService>
+            <IdpSecretsRetrievalPermission>{{appmgt_admin_service.idp_secrets_retrieval_permission | default('/permission/admin/manage/identity/idpmgt/view')}}</IdpSecretsRetrievalPermission>
+        </ApplicationMgtAdminService>
+        <UserManagementWorkflowService>
+            <WorkflowServicePermission>{{ user_management_workflow_service.permission | default('/permission/admin/manage/identity/workflow/association/view') }}</WorkflowServicePermission>
+        </UserManagementWorkflowService>
+    </AdminServices>
+
+    <!-- This configuration is to indicate whether the user session management APIs should return entries filtered by unique session IDs. -->
+    <FilterByUniqueSessionIdForUser>{{session_management.filter_by_unique_session_id_for_user}}</FilterByUniqueSessionIdForUser>
+
+    {% set cfg = client_certificate_based_authentication or {} %}
+    <ClientCertBasedAuthentication enable="{{ cfg.enable | default(false) | string | lower }}">
+
+        {% if cfg.log_client_cert_info %}
+        <LogClientCertInfoEnabled>{{ cfg.log_client_cert_info }}</LogClientCertInfoEnabled>
+        {% endif %}
+
+        {% if cfg.user_thumbprint_mapping %}
+        <UserThumbprintMappings>
+            {% for m in cfg.user_thumbprint_mapping %}
+            <Mapping>
+            <TrustedIssuer>{{ m.trusted_issuer }}</TrustedIssuer>
+            <CertThumbprint>{{ m.cert_thumbprint }}</CertThumbprint>
+            {% if m.allowed_username is string %}
+                <AllowedUsername>{{ m.allowed_username }}</AllowedUsername>
+            {% elif m.allowed_username is sequence %}
+                {% for u in m.allowed_username %}
+                <AllowedUsername>{{ u }}</AllowedUsername>
+                {% endfor %}
+            {% endif %}
+            </Mapping>
+            {% endfor %}
+        </UserThumbprintMappings>
+        {% endif %}
+
+        {% if cfg.system_thumbprint_mapping %}
+        <SystemThumbprintMappings>
+            {% for m in cfg.system_thumbprint_mapping %}
+            <Mapping>
+            <TrustedIssuer>{{ m.trusted_issuer }}</TrustedIssuer>
+            <CertThumbprint>{{ m.cert_thumbprint }}</CertThumbprint>
+            <AllowedSystemUser>{{ m.allowed_system_user }}</AllowedSystemUser>
+            </Mapping>
+            {% endfor %}
+        </SystemThumbprintMappings>
+        {% endif %}
+    </ClientCertBasedAuthentication>
+    <Recovery>
+        <V09Api>
+            <IncludeDisplayOrderPropertyInClaims>{{recovery.v0_9_api.include_display_order_property_in_claims}}</IncludeDisplayOrderPropertyInClaims>
+        </V09Api>
+    </Recovery>
+    <PASTRCookieMaxAge>{{pastr_cookie.max_age}}</PASTRCookieMaxAge>
+    <EnableSecretTypeEndpoint>{{secret_type_endpoint.enable}}</EnableSecretTypeEndpoint>
+    <MarkStepCompletedOnInterrupt>{{authentication.mark_step_completed_on_interrupt}}</MarkStepCompletedOnInterrupt>
+
+    <!--
+        Allowed property names in an H2 secondary user store connection URL. Any name not listed is
+        rejected, because H2 executes connection URL properties. The list is in default.json, under
+        user_store_mgt.connection_url_validation.default_allowed_properties.
+
+        To allow more, without replacing the defaults:
+
+        [user_store_mgt.connection_url_validation]
+        allowed_properties = ["COLLATION"]
+    -->
+    {% if user_store_mgt.connection_url_validation.default_allowed_properties is defined
+        or user_store_mgt.connection_url_validation.allowed_properties is defined %}
+    <ConnectionURLValidation>
+        {% for allowed_property in user_store_mgt.connection_url_validation.default_allowed_properties %}
+        <AllowedProperty>{{allowed_property}}</AllowedProperty>
+        {% endfor %}
+        {% for allowed_property in user_store_mgt.connection_url_validation.allowed_properties %}
+        <AllowedProperty>{{allowed_property}}</AllowedProperty>
+        {% endfor %}
+    </ConnectionURLValidation>
+    {% endif %}
+    {% if usage_tracking is defined %}
+    <UsageTracking>
+        <Scheduler>
+            <!-- Schedule Mode: Boolean to select between TIME_BASED or PERIODIC mode -->
+            <!-- false = TIME_BASED (specific day/time), true = PERIODIC (fixed intervals) -->
+            <!-- Default: false (TIME_BASED) -->
+            <UsePeriodicMode>{{ usage_tracking.scheduler.use_periodic_mode | default('false') | lower }}</UsePeriodicMode>
+
+            <!-- Time-Based Mode Configuration -->
+            <!-- Runs at specific day and time (used when UsePeriodicMode=false) -->
+            <TimeBased>
+                <!-- Day of week: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY -->
+                <Day>{{ usage_tracking.scheduler.time_based_day | default('WEDNESDAY') | upper }}</Day>
+                <!-- Hour in 24-hour format (0-23) - Local Time -->
+                <Hour>{{ usage_tracking.scheduler.time_based_hour | default('2') }}</Hour>
+                <!-- Minute (0-59) -->
+                <Minute>{{ usage_tracking.scheduler.time_based_minute | default('0') }}</Minute>
+            </TimeBased>
+
+            <!-- Periodic Mode Configuration -->
+            <!-- Runs at fixed intervals from startup (used when UsePeriodicMode=true) -->
+            <Periodic>
+                <!-- Initial delay in seconds before first execution -->
+                <!-- Default: 60 seconds (1 minute) -->
+                <InitialDelaySeconds>{{ usage_tracking.scheduler.periodic_initial_delay | default('60') }}</InitialDelaySeconds>
+                <!-- Interval in seconds between executions -->
+                <!-- Default: 86400 seconds (24 hours) -->
+                <IntervalSeconds>{{ usage_tracking.scheduler.periodic_interval | default('86400') }}</IntervalSeconds>
+            </Periodic>
+        </Scheduler>
+        <UsageCountCollector>
+            <!-- Publish cadence in seconds. > 0 = run every N seconds (Default: 3600 = hourly).
+                Set to 0 to use the daily Hour/Minute schedule below instead. -->
+            <IntervalSeconds>{{ usage_tracking.usage_count_collector.interval_seconds | default('3600') }}</IntervalSeconds>
+            <!-- Daily run time, used ONLY when IntervalSeconds = 0. -->
+            <!-- Hour 0-23. Default: 0 -->
+            <Hour>{{ usage_tracking.usage_count_collector.hour | default('0') }}</Hour>
+            <!-- Minute 0-59. Default: 30 -->
+            <Minute>{{ usage_tracking.usage_count_collector.minute | default('30') }}</Minute>
+            <!-- Non-production only. false = publish the previous completed month's MAU once;
+                true = publish the current month's running count every cycle (inflates
+                receiver totals - do NOT enable in production). Default: false -->
+            <MauIntervalPublish>{{ usage_tracking.usage_count_collector.mau_interval_publish | default('false') | lower }}</MauIntervalPublish>
+            <!-- Count agent lifecycle CRUD (provision/update/delete/status-change). The listener
+                fires on every user operation, so it is off and not registered by default. Default: false -->
+            <TrackAgentManagement>{{ usage_tracking.usage_count_collector.tracking_agent_management | default('false') | lower }}</TrackAgentManagement>
+        </UsageCountCollector>
+        {% if usage_tracking.usage_count_collector.datasource_name is defined %}
+        <DataSourceName>{{ usage_tracking.usage_count_collector.datasource_name }}</DataSourceName>
+        {% endif %}
+    </UsageTracking>
+    {% endif %}
+    <IdentityConfigParser>
+        <SecureVaultConfig>
+            <Resolve>{{identity_config_parser.secure_vault_config.resolve}}</Resolve>
+        </SecureVaultConfig>
+    </IdentityConfigParser>
+    <TenantLevelAuthenticationConfigForAuthSequence>{{tenant_level_application_authentication_config.enabled_for_auth_sequence}}</TenantLevelAuthenticationConfigForAuthSequence>
+
+    <EnableBasicAuthHandler>{{authentication.enable_basic_auth_handler}}</EnableBasicAuthHandler>
+
+    {% if authentication.enable_context_rewrite_dispatch_validation is defined %}
+        <!-- Binds the context-rewrite valve dispatch to the authorization decided on the inbound URI.
+             Enabled by default; set to false only to revert to the legacy dispatch behaviour. -->
+        <EnableContextRewriteDispatchValidation>{{authentication.enable_context_rewrite_dispatch_validation}}</EnableContextRewriteDispatchValidation>
+    {% endif %}
 </Server>

@@ -1,0 +1,380 @@
+[
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-with-verification-confirm.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-with-verification-confirm.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-with-verification-confirm.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-reset-complete.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-reset-complete.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-reset-complete.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\org\\wso2\\carbon\\identity\\application\\authentication\\endpoint\\i18n\\Resources.properties.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\org\\wso2\\carbon\\identity\\application\\authentication\\endpoint\\i18n\\Resources.properties.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\org\\wso2\\carbon\\identity\\application\\authentication\\endpoint\\i18n\\Resources.properties.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\challenge-questions-view-all.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\challenge-questions-view-all.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\challenge-questions-view-all.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\domain.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\domain.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\domain.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\smsOtp.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\smsOtp.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\smsOtp.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\basicauth.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\basicauth.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\basicauth.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-without-verification.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-without-verification.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-without-verification.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-recovery.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-recovery.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-recovery.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\META-INF\\NOTICE.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\META-INF\\NOTICE.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\META-INF\\NOTICE.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailAddressCapture.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailAddressCapture.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailAddressCapture.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailOtpError.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailOtpError.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailOtpError.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\oauth2_consent.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\oauth2_consent.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\oauth2_consent.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\add-security-questions.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\add-security-questions.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\add-security-questions.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-username-request.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-username-request.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-username-request.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\backup-code.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\backup-code.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\backup-code.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\mobile.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\mobile.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\mobile.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\includes\\country-dropdown.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\includes\\country-dropdown.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\includes\\country-dropdown.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-complete.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-complete.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-complete.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\util\\modal.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\util\\modal.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\util\\modal.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-recovery-with-claims-notify.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-recovery-with-claims-notify.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\password-recovery-with-claims-notify.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailOtp.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailOtp.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\emailOtp.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\error.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\error.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\error.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\smsOtpError.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\smsOtpError.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\smsOtpError.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\handle-multiple-sessions.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\handle-multiple-sessions.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\handle-multiple-sessions.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-process.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-process.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-process.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\org\\wso2\\carbon\\identity\\application\\authentication\\endpoint\\i18n\\Resources_fr_FR.properties.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\org\\wso2\\carbon\\identity\\application\\authentication\\endpoint\\i18n\\Resources_fr_FR.properties.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\WEB-INF\\classes\\org\\wso2\\carbon\\identity\\application\\authentication\\endpoint\\i18n\\Resources_fr_FR.properties.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\lite-user-confirm.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\lite-user-confirm.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\lite-user-confirm.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\totp.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\totp.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\totp.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\enableTOTP.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\enableTOTP.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\enableTOTP.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-with-verification.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-with-verification.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\self-registration-with-verification.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\WEB-INF\\web.xml.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\WEB-INF\\web.xml.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\WEB-INF\\web.xml.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\resend-confirmation-captcha.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\resend-confirmation-captcha.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\resend-confirmation-captcha.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\WEB-INF\\classes\\META-INF\\NOTICE.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\WEB-INF\\classes\\META-INF\\NOTICE.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\WEB-INF\\classes\\META-INF\\NOTICE.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\index.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\index.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\index.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\challenge-question-add.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\challenge-question-add.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\accountrecoveryendpoint\\challenge-question-add.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\WEB-INF\\classes\\META-INF\\NOTICE.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\WEB-INF\\classes\\META-INF\\NOTICE.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\WEB-INF\\classes\\META-INF\\NOTICE.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\home.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\home.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\myaccount\\home.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\fido2-auth.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\fido2-auth.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\fido2-auth.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\enter-user-code.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\enter-user-code.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\enter-user-code.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\select_org.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\select_org.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\select_org.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	},
+	{
+		"original": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\login.jsp.original",
+		"new": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\login.jsp.new",
+		"final": "C:\\Users\\pamit\\OneDrive\\Desktop\\X-venture\\MPA\\WSO2-IS-MAINREPO\\wso2is-6.1.0\\wso2is-6.1.0\\repository\\deployment\\server\\webapps\\authenticationendpoint\\login.jsp.final",
+		"war-details": {
+			"war-name": "",
+			"file-path": ""
+		}
+	}
+]

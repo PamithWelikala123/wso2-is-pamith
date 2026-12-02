@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--
+~ Copyright (c) 2024, WSO2 LLC. (http://www.wso2.org) All Rights Reserved.
+~
+~ Licensed under the Apache License, Version 2.0 (the "License");
+~ you may not use this file except in compliance with the License.
+~ You may obtain a copy of the License at
+~
+~ http://www.apache.org/licenses/LICENSE-2.0
+~
+~ Unless required by applicable law or agreed to in writing, software
+~ distributed under the License is distributed on an "AS IS" BASIS,
+~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+~ See the License for the specific language governing permissions and
+~ limitations under the License.
+ -->
+
 <CertificateValidation xmlns="http://wso2.org/projects/carbon/certificate-validation.xml">
 <Validators>
 	<!-- Validator for validating revocation status of X509 cerificate with CRL -->
@@ -22,8 +39,10 @@
 	</Validator>
 </Validators>
 
-<!-- Trust stores with certificates of CAs and intermediate CAs which are to be considered as trusted CAs for X509 certificate validation with CRL and OCSP --> 
-<!--TrustStores>
-    <TrustStore truststoreFile="<trustStore_file_path>" truststorePass="<trustStore_password>" type="JKS"/>
-</TrustStores-->
+<!-- Trust stores with certificates of CAs and intermediate CAs which are to be considered as trusted CAs for X509 certificate validation with CRL and OCSP -->
+{% if certificate_validation.truststore.file_path is defined %}
+<TrustStores>
+  <TrustStore truststoreFile="{{certificate_validation.truststore.file_path}}" truststorePass="{{certificate_validation.truststore.password}}" type="{{certificate_validation.truststore.type}}"/>
+</TrustStores>
+{% endif %}
 </CertificateValidation>

@@ -24,12 +24,14 @@
 
 
        {% for transport in custom_transport %}
+       {% if transport != custom_transport.x509 %}
         <Connector
             {% for property_name,property_value in transport.properties.items() %}
                 {{property_name}}="{{property_value}}"
             {% endfor %}
         >
         </Connector>
+       {% endif %}
        {% endfor %}
        <!--
             optional attributes:
@@ -68,6 +70,15 @@
        </Connector>
        {% endif %}
 
+        {% if custom_transport.x509%}
+        <Connector
+        {% for property_name,property_value in custom_transport.x509.properties.items() %}
+                        {{property_name}}="{{property_value}}"
+                        {% endfor %}
+        >
+        </Connector>
+        {% endif %}
+
         <Engine name="Catalina" defaultHost="localhost">
 
             <!--Realm className="org.apache.catalina.realm.MemoryRealm" pathname="${carbon.home}/repository/conf/tomcat/tomcat-users.xml"/-->
@@ -103,10 +114,26 @@
                 <Valve className="org.wso2.carbon.tomcat.ext.valves.ConfigurableLoggerAccessLogValve"
                                     pattern="{{http_access_log.pattern}}"/>
                 {% else %}
-                <Valve className="org.apache.catalina.valves.AccessLogValve" directory="{{http_access_log.directory}}"
-                       prefix="{{http_access_log.prefix}}" suffix="{{http_access_log.suffix}}" pattern="{{http_access_log.pattern}}"/>
+                <Valve
+                    className="org.apache.catalina.valves.AccessLogValve"
+                    {% if http_access_log.directory is defined %}
+                    directory="{{http_access_log.directory}}"
+                    {% else %}
+                    directory="${carbon.home}/repository/logs"
+                    {% endif %}
+                    prefix="http_access_"
+                    suffix=".log"
+                    pattern="{{http_access_log.pattern}}"
+                    {% for property,value in catalinaValves.accessLogValve.properties.items() %}
+                    {{property}}="{{value}}"
+                    {% endfor %}
+                />
                 {% endif %}
-                <Valve className="org.wso2.carbon.tomcat.ext.valves.CarbonStuckThreadDetectionValve" threshold="600"/>
+                <Valve className="org.wso2.carbon.extension.identity.x509Certificate.valve.X509CertificateAuthenticationValve"/>
+                <Valve
+                    className="org.wso2.carbon.tomcat.ext.valves.CarbonStuckThreadDetectionValve"
+                    threshold="{{catalinaValves.CarbonStuckThreadDetectionValve.threshold | default('600')}}"
+                />
                 <Valve className="org.wso2.carbon.tomcat.ext.valves.CompositeValve"/>
 
                 <!-- Authentication and Authorization valve for the rest apis and we can configure context for this in identity.xml.j2  -->
@@ -115,7 +142,9 @@
                 <Valve className="org.wso2.carbon.identity.cors.valve.CORSValve"/>
                 <Valve className="org.wso2.carbon.tomcat.ext.valves.SameSiteCookieValve"/>
                 <Valve className="org.wso2.carbon.identity.context.rewrite.valve.OrganizationContextRewriteValve"/>
+                {% if catalina.tenanted_paths.custom_valve.enable is sameas false %}
                 <Valve className="org.wso2.carbon.identity.context.rewrite.valve.TenantContextRewriteValve"/>
+                {% endif %}
                 <!--Error pages -->
                 <Valve className="org.apache.catalina.valves.ErrorReportValve" showServerInfo="false" showReport="false"/>
                 {% for valve in catalina.valves %}
@@ -125,6 +154,9 @@
                     {% endfor %}
                  />
                 {% endfor %}
+                {% if catalina.tenanted_paths.custom_valve.enable is sameas true %}
+                <Valve className="org.wso2.carbon.identity.context.rewrite.valve.TenantContextRewriteValve"/>
+                {% endif %}
             </Host>
         </Engine>
     </Service>

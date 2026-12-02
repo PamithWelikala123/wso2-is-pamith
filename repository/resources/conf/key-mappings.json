@@ -7,6 +7,7 @@
   "database.shared_db.pool_options.default_auto_commit": "database.shared_db.pool_options.defaultAutoCommit",
   "database.shared_db.validation_query": "database.shared_db.validationQuery",
   "database.identity_db.validation_query": "database.identity_db.validationQuery",
+  "database.identity_db.jmx_enable": "database.identity_db.pool_options.jmxEnabled",
   "user_store.connection_url": "user_store.properties.ConnectionURL",
   "user_store.connection_name": "user_store.properties.ConnectionName",
   "user_store.connection_password": "user_store.properties.ConnectionPassword",
@@ -86,7 +87,7 @@
   "user_store.ssl_certificate_validation_enabled": "user_store.properties.SSLCertificateValidationEnabled",
   "user_store.date_and_time_pattern": "user_store.properties.DateAndTimePattern",
   "user_store.single_valued_attributes": "user_store.properties.SingleValuedAttributes",
-  "user_store.case_insensitive_username_filtering": "user_store.properties.CaseInsensitiveUsernameFiltering",
+    "user_store.case_insensitive_username_filtering": "user_store.properties.CaseInsensitiveUsernameFiltering",
   "transport.https.properties.certificate_verification": "transport.https.sslHostConfig.properties.certificateVerification",
   "transport.https.properties.protocols": "transport.https.sslHostConfig.properties.protocols",
   "transport.https.properties.ssl_protocol": "transport.https.sslHostConfig.properties.sslProtocol",
@@ -166,5 +167,13 @@
   "identity_mgt.saml_logout_handler.subscriptions": "identity_mgt.events.schemes.SAMLLogoutHandler.subscriptions",
   "identity_mgt.saml_logout_handler.enable": "identity_mgt.events.schemes.SAMLLogoutHandler.properties.enable",
   "identity_mgt.oidc_logout_event_handler.subscriptions": "identity_mgt.events.schemes.OIDCLogoutEventHandler.subscriptions",
-  "identity_mgt.oidc_logout_event_handler.enable": "identity_mgt.events.schemes.OIDCLogoutEventHandler.properties.enable"
+  "identity_mgt.oidc_logout_event_handler.enable": "identity_mgt.events.schemes.OIDCLogoutEventHandler.properties.enable",
+  "authentication.jit_provisioning.allow_email_username_when_email_as_username_not_enabled": "authentication.jit_provisioning.retain_email_domain_on_provisioning",
+  "usage_tracking.mau.subscriptions": "identity_mgt.events.schemes.mauLoginEventHandler.subscriptions",
+  "usage_tracking.mau.flush_interval": "identity_mgt.events.schemes.mauLoginEventHandler.properties.flushInterval",
+  "usage_tracking.mau.flush_interval_unit": "identity_mgt.events.schemes.mauLoginEventHandler.properties.flushIntervalUnit",
+  "usage_tracking.mau.cache_retention_days": "identity_mgt.events.schemes.mauLoginEventHandler.properties.cacheRetentionDays",
+  "usage_tracking.mau.db_retention_days": "identity_mgt.events.schemes.mauLoginEventHandler.properties.dbRetentionDays",
+  "usage_tracking.mau.track_password_grant": "identity_mgt.events.schemes.mauLoginEventHandler.properties.trackPasswordGrant",
+  "usage_tracking.m2m.subscriptions": "identity_mgt.events.schemes.m2mTokenUsageHandler.subscriptions"
 }

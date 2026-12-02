@@ -103,6 +103,9 @@
             <param-value>{{value}}</param-value>
         </init-param>
         {% endfor %}
+        {% if filter.async_supported is defined %}
+        <async-supported>{{filter.async_supported}}</async-supported>
+        {% endif %}
     </filter>
     {% endfor %}
 
@@ -114,6 +117,12 @@
         <dispatcher>{{dispatcher}}</dispatcher>
         {% endfor %}
     </filter-mapping>
+    {% endfor %}
+
+    {% for listener in tomcat.listener %}
+    <listener>
+        <listener-class>{{listener.class}}</listener-class>
+    </listener>
     {% endfor %}
 
     <servlet>
@@ -1296,9 +1305,25 @@
  <url-pattern>/identity/recovery/v0.9/validate-answer</url-pattern>
  <url-pattern>/identity/user/v1.0/me</url-pattern>
  <url-pattern>/identity/user/v1.0/resend-code</url-pattern>
+ {% if recaptcha.additional_url_patterns is defined %}
+     {% for pattern in recaptcha.additional_url_patterns %}
+         <url-pattern>{{ pattern }}</url-pattern>
+     {% endfor %}
+ {% endif %}
  <dispatcher>FORWARD</dispatcher>
  <dispatcher>REQUEST</dispatcher>
  </filter-mapping>
 
 {% endif %}
+
+    <filter>
+        <filter-name>URIMethodBlockFilter</filter-name>
+        <filter-class>org.wso2.carbon.ui.filters.URIMethodBlockFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>URIMethodBlockFilter</filter-name>
+        <url-pattern>/services/*</url-pattern>
+        <url-pattern>/t/*</url-pattern>
+    </filter-mapping>
 </web-app>
